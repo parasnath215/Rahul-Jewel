@@ -1,0 +1,79 @@
+[
+  {
+    "key": "bracelets",
+    "title": "Bracelets Collection | Rahul Jewellers Legacy",
+    "heading": "Handcrafted Bracelets",
+    "prefix": "RJ-BR",
+    "banner": "/assets/Banners/Bracelets.png",
+    "mobileBanner": "/assets/Mobile%20Banners/Bracelets.png",
+    "description": "Timeless gold and diamond bracelets crafted for unforgettable moments. BIS hallmarked purity with certified natural diamonds.",
+    "createdAt": "2026-11-27T06:59:26.808Z",
+    "updatedAt": "2026-11-27T06:59:26.808Z"
+  },
+  {
+    "key": "bangles",
+    "title": "Royal Bangles Collection | Rahul Jewellers Legacy",
+    "heading": "Royal Heritage Bangles & Kadas",
+    "prefix": "RJ-BG",
+    "banner": "/assets/Banners/Bangles.png",
+    "mobileBanner": "/assets/Mobile%20Banners/Bangles.png",
+    "description": "Heritage kadas, polki temple bangles, and meenakari gold artisan cuffs crafted with heirloom finesse.",
+    "createdAt": "2026-11-27T06:59:26.808Z",
+    "updatedAt": "2026-11-27T06:59:26.808Z"
+  },
+  {
+    "key": "rings",
+    "title": "Rings Collection | Rahul Jewellers Legacy",
+    "heading": "Solitaires & Statement Rings",
+    "prefix": "RJ-RG",
+    "banner": "/assets/Banners/Rings.png",
+    "mobileBanner": "/assets/Mobile%20Banners/Rings.png",
+    "description": "Timeless gold and diamond rings crafted for unforgettable moments. Engagement solitaires, cocktail rings, and eternal bands.",
+    "createdAt": "2026-11-27T06:59:26.808Z",
+    "updatedAt": "2026-11-27T06:59:26.808Z"
+  },
+  {
+    "key": "earrings",
+    "title": "Earrings Collection | Rahul Jewellers Legacy",
+    "heading": "Handcrafted Earrings & Jhumkas",
+    "prefix": "RJ-ER",
+    "banner": "/assets/Banners/Earring.png",
+    "mobileBanner": "/assets/Mobile%20Banners/Earrings.png",
+    "description": "Sculpted heritage jhumkas, sparkling polki chandbalis, and modern dangles for regal celebrations.",
+    "createdAt": "2026-11-27T06:59:26.808Z",
+    "updatedAt": "2026-11-27T06:59:26.808Z"
+  },
+  {
+    "key": "studs",
+    "title": "Studs Collection | Rahul Jewellers Legacy",
+    "heading": "Diamond & Gold Daily Studs",
+    "prefix": "RJ-ST",
+    "banner": "/assets/Banners/Studs.png",
+    "mobileBanner": "/assets/Mobile%20Banners/Studs.png",
+    "description": "Effortless brilliance for everyday luxury. Certified solitaire studs, floral clusters, and pure hallmarked gold buttons.",
+    "createdAt": "2026-11-27T06:59:26.808Z",
+    "updatedAt": "2026-11-27T06:59:26.808Z"
+  },
+  {
+    "key": "chains",
+    "title": "Gold Chains Collection | Rahul Jewellers Legacy",
+    "heading": "Classic & Heavy Gold Chains",
+    "prefix": "RJ-CH",
+    "banner": "/assets/Banners/chains.png",
+    "mobileBanner": "/assets/Mobile%20Banners/Chains.png",
+    "description": "Precision woven 22K hallmarked chains, solid rope links, and regal men and women everyday essentials.",
+    "createdAt": "2026-11-27T06:59:26.808Z",
+    "updatedAt": "2026-11-27T06:59:26.808Z"
+  },
+  {
+    "key": "fancy-chains",
+    "title": "Designer Fancy Chains | Rahul Jewellers Legacy",
+    "heading": "Designer Italian & Fancy Chains",
+    "prefix": "RJ-FC",
+    "banner": "/assets/Banners/Fancy Chains.png",
+    "mobileBanner": "/assets/Mobile%20Banners/Fancy Chains.png",
+    "description": "Italian dual-tone craftsmanship, laser faceted statement links, and modern layering paperclip chains.",
+    "createdAt": "2026-11-27T06:59:26.808Z",
+    "updatedAt": "2026-11-27T06:59:26.808Z"
+  }
+]

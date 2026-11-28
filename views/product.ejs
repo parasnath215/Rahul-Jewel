@@ -25,12 +25,15 @@
   <!-- Main Navigation Header -->
   <%- include('partials/header', { activeCategory: 'bracelets', activePage: 'product' }) %>
 
+  <!-- Subcategory Icon Bar -->
+  <%- include('partials/subnav') %>
+
   <!-- Breadcrumb -->
   <div class="breadcrumb-wrap">
     <div class="breadcrumb-container">
       <a href="/">Home</a>
       <span class="sep">&gt;</span>
-      <a href="/collections/necklaces">Gold</a>
+      <a href="/collections/all?filter=gold">Gold</a>
       <span class="sep">&gt;</span>
       <span class="current">Choker</span>
     </div>

@@ -1294,7 +1294,7 @@
         <div class="kpi-val" style="color: #6ee7b7;" id="kpiTotalProducts">
           <%= products.length %>
         </div>
-        <div class="kpi-sub">8 Categories &bull; Manage Catalog</div>
+        <div class="kpi-sub" id="kpiTotalCategoriesSub"><%= categoriesList.length %> Categories &bull; Manage Catalog</div>
       </div>
     </div>
 
@@ -1315,6 +1315,12 @@
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg>
         <span>Showroom Products &amp; Catalog</span>
         <span class="tab-badge" id="tabProductBadge"><%= products.length %></span>
+      </button>
+
+      <button class="tab-btn" id="tab-btn-categories" onclick="switchTab('categories')">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+        <span>Categories</span>
+        <span class="tab-badge" id="tabCategoryBadge"><%= categoriesList.length %></span>
       </button>
     </div>
 
@@ -1604,14 +1610,9 @@
 
         <div class="status-pills" id="productCatPills">
           <button class="pill-btn active" data-cat="all" onclick="setProductCategoryFilter('all')">All (<span id="catCnt-all"><%= products.length %></span>)</button>
-          <button class="pill-btn" data-cat="earrings" onclick="setProductCategoryFilter('earrings')">Earrings (<span id="catCnt-earrings"><%= products.filter(p => p.categoryKey === 'earrings').length %></span>)</button>
-          <button class="pill-btn" data-cat="bracelets" onclick="setProductCategoryFilter('bracelets')">Bracelets (<span id="catCnt-bracelets"><%= products.filter(p => p.categoryKey === 'bracelets').length %></span>)</button>
-          <button class="pill-btn" data-cat="chains" onclick="setProductCategoryFilter('chains')">Chains (<span id="catCnt-chains"><%= products.filter(p => p.categoryKey === 'chains').length %></span>)</button>
-          <button class="pill-btn" data-cat="bangles" onclick="setProductCategoryFilter('bangles')">Bangles (<span id="catCnt-bangles"><%= products.filter(p => p.categoryKey === 'bangles').length %></span>)</button>
-          <button class="pill-btn" data-cat="necklaces" onclick="setProductCategoryFilter('necklaces')">Necklaces (<span id="catCnt-necklaces"><%= products.filter(p => p.categoryKey === 'necklaces').length %></span>)</button>
-          <button class="pill-btn" data-cat="rings" onclick="setProductCategoryFilter('rings')">Rings (<span id="catCnt-rings"><%= products.filter(p => p.categoryKey === 'rings').length %></span>)</button>
-          <button class="pill-btn" data-cat="studs" onclick="setProductCategoryFilter('studs')">Studs (<span id="catCnt-studs"><%= products.filter(p => p.categoryKey === 'studs').length %></span>)</button>
-          <button class="pill-btn" data-cat="fancy-chains" onclick="setProductCategoryFilter('fancy-chains')">Fancy Chains (<span id="catCnt-fancy-chains"><%= products.filter(p => p.categoryKey === 'fancy-chains').length %></span>)</button>
+          <% categoriesList.forEach(cat => { %>
+            <button class="pill-btn" data-cat="<%= cat.key %>" onclick="setProductCategoryFilter('<%= cat.key %>')"><%= cat.heading.replace(/^(Handcrafted|Artisan Royal|Royal Heritage|Bespoke|Diamond & Gold Daily|Pure Gold & Devotional|Contemporary)\s+/i, '') %> (<span id="catCnt-<%= cat.key %>"><%= cat.productCount %></span>)</button>
+          <% }); %>
         </div>
 
         <div style="display: flex; gap: 10px; align-items: center;">
@@ -1694,6 +1695,132 @@
       </div>
     </div>
 
+    <!-- ============================================== -->
+    <!-- TAB 4: CATEGORIES MANAGEMENT                   -->
+    <!-- ============================================== -->
+    <div id="tab-categories" class="tab-pane">
+      <div class="toolbar-bar">
+        <div class="search-filter-wrap">
+          <input type="text" class="search-input" id="searchCategories" placeholder="Search categories by key, heading, or prefix..." onkeyup="filterCategories()">
+        </div>
+
+        <div style="display: flex; gap: 10px; align-items: center;">
+          <button type="button" class="btn-save-rates" style="padding: 10px 18px; font-size: 12.5px; display: flex; align-items: center; gap: 6px;" onclick="openAddCategoryModal()">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            <span>Add Category</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="table-card">
+        <table class="inq-table">
+          <thead>
+            <tr>
+              <th>Slug &amp; ID Prefix</th>
+              <th>Category Heading &amp; Title</th>
+              <th>Description</th>
+              <th>Connected Products</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="categoriesTableBody">
+            <% if (categoriesList && categoriesList.length > 0) { %>
+              <% categoriesList.forEach(cat => { %>
+                <tr id="cat-row-<%= cat.key %>" data-search="<%= (cat.key + ' ' + cat.heading + ' ' + cat.prefix + ' ' + (cat.description || '')).toLowerCase() %>">
+                  <td>
+                    <div class="prod-id-pill"><%= cat.key %></div>
+                    <div class="prod-spec-sub" style="margin-top: 6px; font-family: monospace;">Prefix: <%= cat.prefix %></div>
+                  </td>
+                  <td>
+                    <div class="prod-title-name"><%= cat.heading %></div>
+                    <div class="prod-spec-sub"><%= cat.title %></div>
+                  </td>
+                  <td>
+                    <div class="inq-message-box" style="max-width: 340px;"><%= cat.description || '—' %></div>
+                  </td>
+                  <td>
+                    <button type="button" class="btn-tbl-action" onclick="viewCategoryProducts('<%= cat.key %>')" title="View connected products in Catalog tab">
+                      <strong><%= cat.productCount %></strong>
+                      <span>Products &rarr;</span>
+                    </button>
+                  </td>
+                  <td>
+                    <div class="btn-action-group">
+                      <button type="button" class="btn-tbl-action" onclick="openEditCategoryModal('<%= cat.key %>')" title="Edit category">
+                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+                        <span>Edit</span>
+                      </button>
+                      <a href="/collections/<%= cat.key %>" target="_blank" class="btn-tbl-action img-btn" style="text-decoration: none;" title="Open live category page">
+                        <span>View</span>
+                      </a>
+                      <button type="button" class="btn-tbl-action danger" onclick="deleteCategoryConfirm('<%= cat.key %>', '<%= cat.heading.replace(/'/g, "\\'") %>', <%= cat.productCount %>)" title="Delete category">
+                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+              <% }); %>
+            <% } else { %>
+              <tr>
+                <td colspan="5" class="empty-state">No categories found.</td>
+              </tr>
+            <% } %>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Add/Edit Category Modal -->
+  <div class="admin-modal-overlay" id="categoryModal">
+    <div class="admin-modal-window" style="max-width: 560px;">
+      <div class="admin-modal-header">
+        <h3 class="admin-modal-title" id="categoryModalHeading">Add Jewellery Category</h3>
+        <button type="button" class="admin-modal-close" onclick="closeCategoryModal()">&times;</button>
+      </div>
+      <form id="categoryForm" onsubmit="handleCategoryFormSubmit(event)">
+        <input type="hidden" id="catEditMode" value="create">
+        <div class="admin-modal-body">
+          <div class="form-row-2">
+            <div class="form-group">
+              <label for="catHeading">Category Heading *</label>
+              <input type="text" class="form-control" id="catHeading" placeholder="e.g. Bridal Polki Sets" required oninput="autoFillCatSlug()">
+            </div>
+            <div class="form-group">
+              <label for="catKey">URL Slug / Key *</label>
+              <input type="text" class="form-control" id="catKey" placeholder="e.g. bridal-polki-sets" required style="font-family: monospace;">
+            </div>
+          </div>
+
+          <div class="form-row-2">
+            <div class="form-group">
+              <label for="catPrefix">Product ID Prefix *</label>
+              <input type="text" class="form-control" id="catPrefix" placeholder="e.g. RJ-BP" required style="font-family: monospace; text-transform: uppercase;">
+            </div>
+            <div class="form-group">
+              <label for="catTitle">Page SEO Title</label>
+              <input type="text" class="form-control" id="catTitle" placeholder="Auto-generated if empty">
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="catDescription">Category Description</label>
+            <textarea class="form-control" id="catDescription" rows="3" placeholder="Describe this collection..."></textarea>
+          </div>
+
+          <div class="form-group">
+            <label for="catBanner">Hero Banner Image Path</label>
+            <input type="text" class="form-control" id="catBanner" placeholder="/assets/Banners/Necklaces.png">
+          </div>
+        </div>
+
+        <div class="admin-modal-footer">
+          <button type="button" class="btn-refresh-feed" onclick="closeCategoryModal()">Cancel</button>
+          <button type="submit" class="btn-save-rates" id="btnSaveCategory">Save Category</button>
+        </div>
+      </form>
+    </div>
   </div>
 
   <!-- Add/Edit Product Modal -->
@@ -1710,14 +1837,9 @@
             <div class="form-group">
               <label for="prodCategory">Category *</label>
               <select class="form-control" id="prodCategory" required onchange="handleCategoryChange()">
-                <option value="earrings">Earrings &amp; Jhumkas</option>
-                <option value="bracelets">Handcrafted Bracelets</option>
-                <option value="chains">Pure Gold Chains</option>
-                <option value="bangles">Bangles &amp; Kadas</option>
-                <option value="necklaces">Heritage Necklaces</option>
-                <option value="rings">Rings &amp; Solitaires</option>
-                <option value="studs">Daily Studs</option>
-                <option value="fancy-chains">Fancy Designer Chains</option>
+                <% categoriesList.forEach(cat => { %>
+                  <option value="<%= cat.key %>"><%= cat.heading %> (<%= cat.productCount %>)</option>
+                <% }); %>
               </select>
             </div>
             <div class="form-group">
@@ -1849,6 +1971,10 @@
         const btn = document.getElementById('tab-btn-products') || document.querySelector('.tab-btn:nth-child(3)');
         if (btn) btn.classList.add('active');
         document.getElementById('tab-products').classList.add('active');
+      } else if (tabId === 'categories') {
+        const btn = document.getElementById('tab-btn-categories') || document.querySelector('.tab-btn:nth-child(4)');
+        if (btn) btn.classList.add('active');
+        document.getElementById('tab-categories').classList.add('active');
       }
     }
 
@@ -2090,10 +2216,130 @@
     recalcMatrix();
 
     // ----------------------------------------------------
-    // PRODUCT CATALOG MANAGEMENT
+    // PRODUCT CATALOG & CATEGORY MANAGEMENT
     // ----------------------------------------------------
+    const categoriesData = <%- JSON.stringify(categoriesList).replace(/</g, '\\u003c') %>;
     const productsData = <%- JSON.stringify(products).replace(/</g, '\\u003c') %>;
     let activeProductCatFilter = 'all';
+
+    function viewCategoryProducts(catKey) {
+      switchTab('products');
+      setProductCategoryFilter(catKey);
+    }
+
+    function filterCategories() {
+      const query = (document.getElementById('searchCategories').value || '').toLowerCase().trim();
+      const rows = document.querySelectorAll('#categoriesTableBody tr');
+      rows.forEach(row => {
+        if (!row.dataset.search) return;
+        row.style.display = (!query || row.dataset.search.includes(query)) ? '' : 'none';
+      });
+    }
+
+    function autoFillCatSlug() {
+      if (document.getElementById('catEditMode').value !== 'create') return;
+      const heading = document.getElementById('catHeading').value || '';
+      const slug = heading.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+      document.getElementById('catKey').value = slug;
+      if (slug && !document.getElementById('catPrefix').dataset.touched) {
+        const letters = slug.replace(/[^a-z0-9]/g, '').slice(0, 2).toUpperCase() || 'PR';
+        document.getElementById('catPrefix').value = `RJ-${letters}`;
+      }
+    }
+
+    function openAddCategoryModal() {
+      document.getElementById('catEditMode').value = 'create';
+      document.getElementById('categoryModalHeading').innerText = 'Add Jewellery Category';
+      document.getElementById('btnSaveCategory').innerText = 'Create Category';
+      document.getElementById('categoryForm').reset();
+      document.getElementById('catKey').readOnly = false;
+      document.getElementById('catKey').style.opacity = '1';
+      document.getElementById('catPrefix').dataset.touched = '';
+      document.getElementById('catBanner').value = '/assets/Banners/Necklaces.png';
+      document.getElementById('categoryModal').classList.add('active');
+    }
+
+    function openEditCategoryModal(catKey) {
+      const cat = categoriesData.find(c => c.key === catKey);
+      if (!cat) return;
+
+      document.getElementById('catEditMode').value = 'edit';
+      document.getElementById('categoryModalHeading').innerText = `Edit Category (${cat.key})`;
+      document.getElementById('btnSaveCategory').innerText = 'Save Category';
+      document.getElementById('catKey').value = cat.key;
+      document.getElementById('catKey').readOnly = true;
+      document.getElementById('catKey').style.opacity = '0.7';
+      document.getElementById('catHeading').value = cat.heading || '';
+      document.getElementById('catPrefix').value = cat.prefix || '';
+      document.getElementById('catTitle').value = cat.title || '';
+      document.getElementById('catDescription').value = cat.description || '';
+      document.getElementById('catBanner').value = cat.banner || '/assets/Banners/Necklaces.png';
+      document.getElementById('categoryModal').classList.add('active');
+    }
+
+    function closeCategoryModal() {
+      document.getElementById('categoryModal').classList.remove('active');
+    }
+
+    async function handleCategoryFormSubmit(e) {
+      e.preventDefault();
+      const mode = document.getElementById('catEditMode').value;
+      const key = document.getElementById('catKey').value.trim();
+      const heading = document.getElementById('catHeading').value.trim();
+      const prefix = document.getElementById('catPrefix').value.trim().toUpperCase();
+      const title = document.getElementById('catTitle').value.trim();
+      const description = document.getElementById('catDescription').value.trim();
+      const banner = document.getElementById('catBanner').value.trim();
+
+      const btn = document.getElementById('btnSaveCategory');
+      btn.disabled = true;
+      btn.innerText = 'Saving...';
+
+      try {
+        const url = mode === 'create' ? '/admin/api/categories' : `/admin/api/categories/${encodeURIComponent(key)}`;
+        const method = mode === 'create' ? 'POST' : 'PUT';
+        const res = await fetch(url, {
+          method,
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ key, heading, prefix, title, description, banner })
+        });
+        const data = await res.json();
+        if (data.success) {
+          showToast(data.message || 'Category saved!');
+          closeCategoryModal();
+          setTimeout(() => window.location.reload(), 800);
+        } else {
+          alert('Error: ' + (data.error || 'Failed to save category.'));
+        }
+      } catch (err) {
+        alert('Network error while saving category.');
+      } finally {
+        btn.disabled = false;
+        btn.innerText = 'Save Category';
+      }
+    }
+
+    async function deleteCategoryConfirm(key, heading, count) {
+      if (count > 0) {
+        alert(`Cannot delete "${heading}" because ${count} product(s) are connected to it. Please reassign or delete those products first.`);
+        return;
+      }
+      if (!confirm(`Are you sure you want to delete category "${heading}" (${key})?`)) {
+        return;
+      }
+      try {
+        const res = await fetch(`/admin/api/categories/${encodeURIComponent(key)}`, { method: 'DELETE' });
+        const data = await res.json();
+        if (data.success) {
+          showToast(`Category "${heading}" deleted.`);
+          setTimeout(() => window.location.reload(), 700);
+        } else {
+          alert('Error: ' + (data.error || 'Failed to delete category.'));
+        }
+      } catch (err) {
+        alert('Network error while deleting category.');
+      }
+    }
 
     function setProductCategoryFilter(catKey) {
       activeProductCatFilter = catKey;
@@ -2130,17 +2376,8 @@
       const cat = document.getElementById('prodCategory').value;
       const mode = document.getElementById('prodEditMode').value;
       if (mode === 'create') {
-        const prefixMap = {
-          earrings: 'RJ-ER',
-          bracelets: 'RJ-BR',
-          chains: 'RJ-CH',
-          bangles: 'RJ-BG',
-          necklaces: 'RJ-NC',
-          rings: 'RJ-RG',
-          studs: 'RJ-ST',
-          'fancy-chains': 'RJ-FC'
-        };
-        const prefix = prefixMap[cat] || 'RJ-PR';
+        const catObj = categoriesData.find(c => c.key === cat);
+        const prefix = (catObj && catObj.prefix) ? catObj.prefix : 'RJ-PR';
         const rows = document.querySelectorAll(`#productsTableBody tr[data-cat="${cat}"]`);
         const nextNum = String(rows.length + 1).padStart(2, '0');
         document.getElementById('prodId').value = `${prefix}-${nextNum}`;

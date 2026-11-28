@@ -51,12 +51,17 @@ async function runTests() {
     if (res.statusCode !== 200) throw new Error('Home page failed');
 
     // 2. Test Category Pages
-    const categories = ['bracelets', 'bangles', 'necklaces', 'rings', 'earrings', 'studs', 'chains', 'fancy-chains'];
+    const categories = ['bracelets', 'bangles', 'rings', 'earrings', 'studs', 'chains', 'fancy-chains'];
     for (const cat of categories) {
       res = await request('GET', `/collections/${cat}`);
       console.log(`[TEST] GET /collections/${cat} => Status ${res.statusCode} | Contains VIEW ITEM: ${res.body.includes('VIEW ITEM')}`);
       if (res.statusCode !== 200) throw new Error(`Category ${cat} failed`);
     }
+
+    // 2a. Verify removed necklaces page returns 404
+    res = await request('GET', '/collections/necklaces');
+    console.log(`[TEST] GET /collections/necklaces => Status ${res.statusCode} (expected 404)`);
+    if (res.statusCode !== 404) throw new Error('Removed /collections/necklaces should return 404');
 
     // 2b. Test About Us page
     res = await request('GET', '/about');
@@ -107,7 +112,7 @@ async function runTests() {
     res = await request('GET', '/api/catalog');
     const catalogData = JSON.parse(res.body);
     console.log(`[TEST] GET /api/catalog => Status ${res.statusCode} | Categories count: ${catalogData.totalCategories}`);
-    if (catalogData.totalCategories !== 8) throw new Error('Catalog API failed');
+    if (catalogData.totalCategories !== 7) throw new Error('Catalog API failed');
 
     // 5. Test Live Cached Rates API
     res = await request('GET', '/api/rates');
@@ -317,6 +322,97 @@ async function runTests() {
     if (res.statusCode !== 200 || !syncRes.success) {
       throw new Error('Sync static HTML failed');
     }
+
+    // ==========================================
+    // ADMIN CATEGORY MANAGEMENT & STOREFRONT SUBNAV/MAP TESTS
+    // ==========================================
+    console.log('\n--- CATEGORY MANAGEMENT & SUBNAV / MAP TESTS ---');
+
+    // Test 15a. Subnav present & clickable links on every storefront page
+    const storefrontPages = ['/', '/about', '/contact', '/gold-rates', '/product', '/collections/bracelets', '/collections/all?filter=gold'];
+    for (const pg of storefrontPages) {
+      res = await request('GET', pg);
+      if (res.statusCode !== 200) throw new Error(`Page ${pg} returned ${res.statusCode}`);
+      if (!res.body.includes('href="/collections/all?filter=gold"') || !res.body.includes('href="/collections/earrings"')) {
+        throw new Error(`Clickable subnav links missing on ${pg}`);
+      }
+    }
+    console.log(`[SUBNAV TEST] Verified clickable subnav links across all ${storefrontPages.length} storefront pages`);
+
+    // Test 15b. Contact page embeds Google Maps iframe instead of static image
+    res = await request('GET', '/contact');
+    if (!res.body.includes('https://www.google.com/maps/embed') || res.body.includes('contact_map.png')) {
+      throw new Error('Contact page did not embed Google Maps iframe or still contains contact_map.png');
+    }
+    console.log(`[MAP TEST] Verified Google Maps iframe embedded on /contact`);
+
+    // Test 15c. Category CRUD & product connection
+    res = await request('GET', '/admin/api/categories', null, { 'Cookie': adminCookie });
+    const catListRes = JSON.parse(res.body);
+    if (res.statusCode !== 200 || catListRes.count < 7) {
+      throw new Error('GET /admin/api/categories failed');
+    }
+    console.log(`[CAT TEST 1] GET /admin/api/categories => Count: ${catListRes.count}`);
+
+    // Create new category
+    res = await request('POST', '/admin/api/categories', {
+      key: 'test-pendants',
+      heading: 'Test Diamond Pendants',
+      prefix: 'RJ-TP',
+      description: 'Test pendants category'
+    }, { 'Cookie': adminCookie });
+    const catCreateRes = JSON.parse(res.body);
+    if (res.statusCode !== 200 || !catCreateRes.success || catCreateRes.category.key !== 'test-pendants') {
+      throw new Error('POST /admin/api/categories failed');
+    }
+    console.log(`[CAT TEST 2] POST /admin/api/categories => Created: ${catCreateRes.category.key}`);
+
+    // Connect a product to the new category
+    res = await request('POST', '/admin/api/products', {
+      categoryKey: 'test-pendants',
+      title: 'Test Solitaire Pendant',
+      purity: '18K Gold',
+      diamonds: '0.50 ct VVS',
+      weight: '4.20 gms'
+    }, { 'Cookie': adminCookie });
+    const catProdRes = JSON.parse(res.body);
+    if (res.statusCode !== 200 || !catProdRes.product.id.startsWith('RJ-TP-')) {
+      throw new Error('Failed to create product connected to new category with dynamic prefix');
+    }
+    const createdCatProdId = catProdRes.product.id;
+    console.log(`[CAT TEST 3] Created connected product ${createdCatProdId} in test-pendants`);
+
+    // Verify storefront route /collections/test-pendants renders the connected product
+    res = await request('GET', '/collections/test-pendants');
+    if (res.statusCode !== 200 || !res.body.includes('Test Solitaire Pendant')) {
+      throw new Error('Storefront /collections/test-pendants did not render connected product');
+    }
+    console.log(`[CAT TEST 4] Verified /collections/test-pendants renders connected product`);
+
+    // Update category heading and verify connected product heading updates
+    res = await request('PUT', '/admin/api/categories/test-pendants', {
+      heading: 'Royal Test Pendants'
+    }, { 'Cookie': adminCookie });
+    if (res.statusCode !== 200) throw new Error('PUT /admin/api/categories/test-pendants failed');
+    res = await request('GET', `/admin/api/products/${createdCatProdId}`, null, { 'Cookie': adminCookie });
+    const updatedConnectedProd = JSON.parse(res.body).product;
+    if (updatedConnectedProd.categoryHeading !== 'Royal Test Pendants') {
+      throw new Error('Connected product categoryHeading did not sync after category update');
+    }
+    console.log(`[CAT TEST 5] Verified connected product categoryHeading synced to "${updatedConnectedProd.categoryHeading}"`);
+
+    // Verify deleting category with connected product is blocked (400)
+    res = await request('DELETE', '/admin/api/categories/test-pendants', null, { 'Cookie': adminCookie });
+    if (res.statusCode !== 400) {
+      throw new Error(`Expected 400 when deleting category with connected product, got ${res.statusCode}`);
+    }
+    console.log(`[CAT TEST 6] Verified category deletion is blocked while products are connected`);
+
+    // Delete connected product, then delete category
+    await request('DELETE', `/admin/api/products/${createdCatProdId}`, null, { 'Cookie': adminCookie });
+    res = await request('DELETE', '/admin/api/categories/test-pendants', null, { 'Cookie': adminCookie });
+    if (res.statusCode !== 200) throw new Error('Failed to delete empty category');
+    console.log(`[CAT TEST 7] Deleted connected product and cleaned up test-pendants category`);
 
     // 20. Test GET /admin/logout
     res = await request('GET', '/admin/logout');

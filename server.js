@@ -139,9 +139,41 @@ app.get('/gold-rates.html', (req, res) => {
   res.redirect(301, '/gold-rates');
 });
 
-// 6. Dynamic Category Collection Page: /collections/:category
+// 6. Dynamic Category Collection Page: /collections/:category (also supports /collections/all)
 app.get('/collections/:category', (req, res, next) => {
   const catKey = req.params.category.toLowerCase();
+  const activeFilter = (req.query.filter || '').toLowerCase();
+
+  if (catKey === 'all') {
+    const allProducts = Object.values(categories).flatMap(c => c.products || []);
+    const filterHeadings = {
+      gold: 'Fine Gold Jewellery',
+      diamond: 'Certified Diamond Jewellery',
+      daily: 'Daily Wear Jewellery',
+      gifting: 'Gifting Jewellery'
+    };
+    const virtualCategory = {
+      key: 'all',
+      title: `${filterHeadings[activeFilter] || 'All Jewellery Collection'} | Rahul Jewellers Legacy`,
+      heading: filterHeadings[activeFilter] || 'All Jewellery',
+      banner: '/assets/Banners/Necklaces.png',
+      mobileBanner: '/assets/Mobile%20Banners/Necklaces.png',
+      description: 'Explore our complete collection of BIS hallmarked gold and certified natural diamond jewellery.',
+      count: allProducts.length,
+      products: allProducts
+    };
+
+    return res.render('category', {
+      activePage: 'category',
+      activeCategory: 'all',
+      activeFilter: activeFilter || 'all',
+      category: virtualCategory,
+      categories,
+      categoryList,
+      rates: rateService.getCachedRatesSync()
+    });
+  }
+
   const category = categories[catKey];
 
   if (!category) {
@@ -151,6 +183,7 @@ app.get('/collections/:category', (req, res, next) => {
   res.render('category', {
     activePage: 'category',
     activeCategory: catKey,
+    activeFilter,
     category,
     categories,
     categoryList,
@@ -223,6 +256,7 @@ app.get('/admin', requireAdmin, async (req, res) => {
   const ratesConfig = adminService.getRateConfig();
   const currentRates = await rateService.getRates();
   const products = catalogService.getAllProducts();
+  const categoriesList = catalogService.getAllCategories();
 
   res.render('admin/dashboard', {
     inquiries,
@@ -230,7 +264,8 @@ app.get('/admin', requireAdmin, async (req, res) => {
     rates: currentRates,
     products,
     categories,
-    categoryList
+    categoryList,
+    categoriesList
   });
 });
 
@@ -448,6 +483,67 @@ app.post('/admin/api/products/sync-static', requireAdmin, (req, res) => {
     });
   } catch (err) {
     res.status(500).json({ success: false, error: err.message });
+  }
+});
+
+// ==========================================
+// ADMIN REST API (CATEGORY MANAGEMENT)
+// ==========================================
+
+// Get all categories with connected product counts
+app.get('/admin/api/categories', requireAdmin, (req, res) => {
+  const list = catalogService.getAllCategories();
+  res.json({
+    success: true,
+    count: list.length,
+    categories: list
+  });
+});
+
+// Create new category
+app.post('/admin/api/categories', requireAdmin, (req, res) => {
+  try {
+    const category = catalogService.createCategory(req.body);
+    res.json({
+      success: true,
+      message: `Category "${category.heading}" created successfully`,
+      category
+    });
+  } catch (err) {
+    res.status(400).json({ success: false, error: err.message });
+  }
+});
+
+// Update category (and sync connected products' categoryHeading)
+app.put('/admin/api/categories/:key', requireAdmin, (req, res) => {
+  try {
+    const updated = catalogService.updateCategory(req.params.key, req.body);
+    if (!updated) {
+      return res.status(404).json({ success: false, error: 'Category not found' });
+    }
+    res.json({
+      success: true,
+      message: `Category "${updated.heading}" updated successfully`,
+      category: updated
+    });
+  } catch (err) {
+    res.status(400).json({ success: false, error: err.message });
+  }
+});
+
+// Delete category (blocked if products are still connected)
+app.delete('/admin/api/categories/:key', requireAdmin, (req, res) => {
+  try {
+    const deleted = catalogService.deleteCategory(req.params.key);
+    if (!deleted) {
+      return res.status(404).json({ success: false, error: 'Category not found' });
+    }
+    res.json({
+      success: true,
+      message: `Category "${req.params.key}" deleted successfully`
+    });
+  } catch (err) {
+    res.status(400).json({ success: false, error: err.message });
   }
 });
 

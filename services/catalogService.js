@@ -4,10 +4,11 @@
 
 const fs = require('fs');
 const path = require('path');
-const { categories } = require('../data/catalog');
+const { categories, categoryList } = require('../data/catalog');
 
 const DATA_DIR = path.join(__dirname, '..', 'data');
 const PRODUCTS_FILE = path.join(DATA_DIR, 'products.json');
+const CATEGORIES_FILE = path.join(DATA_DIR, 'categories.json');
 const ASSETS_DIR = path.join(__dirname, '..', 'assets');
 
 // Category ID prefix map
@@ -22,9 +23,62 @@ const PREFIX_MAP = {
   'fancy-chains': 'RJ-FC'
 };
 
+const RESERVED_CATEGORY_KEYS = new Set([
+  'all', 'admin', 'api', 'health', 'product', 'about', 'contact', 'gold-rates', 'collections'
+]);
+
 // Ensure data directory exists
 if (!fs.existsSync(DATA_DIR)) {
   fs.mkdirSync(DATA_DIR, { recursive: true });
+}
+
+// Read categories from disk
+function readCategoriesFromFile() {
+  try {
+    if (!fs.existsSync(CATEGORIES_FILE)) {
+      return initializeCategoriesFromCatalog();
+    }
+    const raw = fs.readFileSync(CATEGORIES_FILE, 'utf-8');
+    const parsed = JSON.parse(raw);
+    return Array.isArray(parsed) ? parsed : [];
+  } catch (err) {
+    console.error('[CATALOG SERVICE] Error reading categories file:', err);
+    return initializeCategoriesFromCatalog();
+  }
+}
+
+// Initial populate categories from data/catalog.js
+function initializeCategoriesFromCatalog() {
+  const now = new Date().toISOString();
+  const list = Object.entries(categories).map(([key, cat]) => ({
+    key,
+    title: cat.title || `${cat.heading} | Rahul Jewellers Legacy`,
+    heading: cat.heading || key,
+    prefix: PREFIX_MAP[key] || `RJ-${key.slice(0, 2).toUpperCase()}`,
+    banner: cat.banner || '/assets/Banners/Necklaces.png',
+    mobileBanner: cat.mobileBanner || cat.banner || '/assets/Banners/Necklaces.png',
+    description: cat.description || '',
+    createdAt: now,
+    updatedAt: now
+  }));
+  try {
+    fs.writeFileSync(CATEGORIES_FILE, JSON.stringify(list, null, 2), 'utf-8');
+  } catch (err) {
+    console.error('[CATALOG SERVICE] Error initializing categories file:', err);
+  }
+  return list;
+}
+
+// Write categories array to JSON file
+function writeCategoriesToFile(cats) {
+  try {
+    fs.writeFileSync(CATEGORIES_FILE, JSON.stringify(cats, null, 2), 'utf-8');
+    syncInMemoryCatalog(readProductsFromFile(), cats);
+    return true;
+  } catch (err) {
+    console.error('[CATALOG SERVICE] Error writing categories file:', err);
+    return false;
+  }
 }
 
 // Read products from disk
@@ -89,11 +143,31 @@ function writeProductsToFile(products) {
 }
 
 // Synchronize in-memory catalog object used by Express category routes
-function syncInMemoryCatalog(products) {
-  // Clear existing product lists
+function syncInMemoryCatalog(products, catsList = readCategoriesFromFile()) {
+  // Remove keys no longer in catsList
+  const validKeys = new Set(catsList.map(c => c.key));
   for (const key of Object.keys(categories)) {
-    categories[key].products = [];
+    if (!validKeys.has(key)) {
+      delete categories[key];
+      delete PREFIX_MAP[key];
+    }
   }
+
+  // Rebuild/update category entries in place
+  catsList.forEach(cat => {
+    PREFIX_MAP[cat.key] = cat.prefix || PREFIX_MAP[cat.key] || `RJ-${cat.key.slice(0, 2).toUpperCase()}`;
+    categories[cat.key] = {
+      key: cat.key,
+      title: cat.title || `${cat.heading} | Rahul Jewellers Legacy`,
+      heading: cat.heading || cat.key,
+      prefix: PREFIX_MAP[cat.key],
+      banner: cat.banner || '/assets/Banners/Necklaces.png',
+      mobileBanner: cat.mobileBanner || cat.banner || '/assets/Banners/Necklaces.png',
+      description: cat.description || '',
+      count: 0,
+      products: []
+    };
+  });
 
   products.forEach(p => {
     if (categories[p.categoryKey]) {
@@ -113,11 +187,16 @@ function syncInMemoryCatalog(products) {
   for (const key of Object.keys(categories)) {
     categories[key].count = categories[key].products.length;
   }
+
+  // Keep exported categoryList array synchronized in place
+  categoryList.length = 0;
+  categoryList.push(...Object.values(categories));
 }
 
 // Initialize on boot
+let cachedCategories = readCategoriesFromFile();
 let cachedProducts = readProductsFromFile();
-syncInMemoryCatalog(cachedProducts);
+syncInMemoryCatalog(cachedProducts, cachedCategories);
 
 // Helper to save base64 image to disk
 function saveBase64Image(base64String, categoryKey = 'products') {
@@ -387,5 +466,128 @@ module.exports = {
 
   saveBase64Image,
   syncInMemoryCatalog,
-  readProductsFromFile
+  readProductsFromFile,
+  readCategoriesFromFile,
+
+  // ==========================================
+  // CATEGORY MANAGEMENT (CONNECTED TO PRODUCTS)
+  // ==========================================
+  getAllCategories() {
+    const cats = readCategoriesFromFile();
+    const products = readProductsFromFile();
+    return cats.map(c => ({
+      ...c,
+      productCount: products.filter(p => p.categoryKey === c.key).length
+    }));
+  },
+
+  getCategoryByKey(key) {
+    const cats = readCategoriesFromFile();
+    const cat = cats.find(c => c.key === key);
+    if (!cat) return null;
+    const products = readProductsFromFile();
+    return {
+      ...cat,
+      productCount: products.filter(p => p.categoryKey === key).length
+    };
+  },
+
+  createCategory({ key, heading, title, description, prefix, banner, mobileBanner }) {
+    const rawSource = (key && key.trim()) ? key.trim() : (heading || '').trim();
+    const normalizedKey = rawSource
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, '-')
+      .replace(/^-+|-+$/g, '');
+
+    if (!normalizedKey) {
+      throw new Error('Category key/slug is required.');
+    }
+    if (RESERVED_CATEGORY_KEYS.has(normalizedKey)) {
+      throw new Error(`Category key "${normalizedKey}" is reserved.`);
+    }
+
+    const cats = readCategoriesFromFile();
+    if (cats.some(c => c.key === normalizedKey)) {
+      throw new Error(`Category "${normalizedKey}" already exists.`);
+    }
+
+    const cleanHeading = (heading || '').trim() || normalizedKey.replace(/-/g, ' ').replace(/\b\w/g, l => l.toUpperCase());
+    const cleanPrefix = (prefix && prefix.trim())
+      ? prefix.trim().toUpperCase()
+      : `RJ-${normalizedKey.replace(/[^a-z0-9]/g, '').slice(0, 2).toUpperCase() || 'PR'}`;
+    const cleanBanner = (banner && banner.trim()) ? banner.trim() : '/assets/Banners/Necklaces.png';
+    const cleanMobileBanner = (mobileBanner && mobileBanner.trim()) ? mobileBanner.trim() : cleanBanner;
+    const now = new Date().toISOString();
+
+    const newCat = {
+      key: normalizedKey,
+      title: (title && title.trim()) ? title.trim() : `${cleanHeading} | Rahul Jewellers Legacy`,
+      heading: cleanHeading,
+      prefix: cleanPrefix,
+      banner: cleanBanner,
+      mobileBanner: cleanMobileBanner,
+      description: (description || '').trim() || `Explore handcrafted ${cleanHeading.toLowerCase()} in BIS hallmarked gold and certified natural diamonds.`,
+      createdAt: now,
+      updatedAt: now
+    };
+
+    cats.push(newCat);
+    writeCategoriesToFile(cats);
+    return { ...newCat, productCount: 0 };
+  },
+
+  updateCategory(key, updates) {
+    const cats = readCategoriesFromFile();
+    const idx = cats.findIndex(c => c.key === key);
+    if (idx === -1) return null;
+
+    const cat = cats[idx];
+    const oldHeading = cat.heading;
+
+    if (updates.heading !== undefined && updates.heading.trim()) cat.heading = updates.heading.trim();
+    if (updates.title !== undefined && updates.title.trim()) cat.title = updates.title.trim();
+    if (updates.description !== undefined) cat.description = updates.description.trim();
+    if (updates.prefix !== undefined && updates.prefix.trim()) cat.prefix = updates.prefix.trim().toUpperCase();
+    if (updates.banner !== undefined && updates.banner.trim()) cat.banner = updates.banner.trim();
+    if (updates.mobileBanner !== undefined && updates.mobileBanner.trim()) cat.mobileBanner = updates.mobileBanner.trim();
+    cat.updatedAt = new Date().toISOString();
+
+    cats[idx] = cat;
+
+    // Keep connected products' categoryHeading in sync
+    if (cat.heading !== oldHeading) {
+      const products = readProductsFromFile();
+      let changed = false;
+      products.forEach(p => {
+        if (p.categoryKey === key) {
+          p.categoryHeading = cat.heading;
+          p.updatedAt = cat.updatedAt;
+          changed = true;
+        }
+      });
+      if (changed) {
+        fs.writeFileSync(PRODUCTS_FILE, JSON.stringify(products, null, 2), 'utf-8');
+      }
+    }
+
+    writeCategoriesToFile(cats);
+    const productCount = readProductsFromFile().filter(p => p.categoryKey === key).length;
+    return { ...cat, productCount };
+  },
+
+  deleteCategory(key) {
+    const products = readProductsFromFile();
+    const attachedCount = products.filter(p => p.categoryKey === key).length;
+    if (attachedCount > 0) {
+      throw new Error(`Cannot delete category "${key}" because ${attachedCount} product(s) are connected to it. Reassign or delete those products first.`);
+    }
+
+    const cats = readCategoriesFromFile();
+    const filtered = cats.filter(c => c.key !== key);
+    if (filtered.length === cats.length) {
+      return false;
+    }
+    writeCategoriesToFile(filtered);
+    return true;
+  }
 };

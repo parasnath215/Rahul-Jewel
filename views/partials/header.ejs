@@ -14,14 +14,19 @@
           <svg class="dropdown-chevron" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
         </a>
         <ul class="dropdown-menu">
-          <li><a href="/collections/bangles" class="<%= (typeof activeCategory !== 'undefined' && activeCategory === 'bangles') ? 'active-cat' : '' %>">Bangles</a></li>
-          <li><a href="/collections/bracelets" class="<%= (typeof activeCategory !== 'undefined' && activeCategory === 'bracelets') ? 'active-cat' : '' %>">Bracelets</a></li>
-          <li><a href="/collections/chains" class="<%= (typeof activeCategory !== 'undefined' && activeCategory === 'chains') ? 'active-cat' : '' %>">Chains</a></li>
-          <li><a href="/collections/earrings" class="<%= (typeof activeCategory !== 'undefined' && activeCategory === 'earrings') ? 'active-cat' : '' %>">Earrings</a></li>
-          <li><a href="/collections/fancy-chains" class="<%= (typeof activeCategory !== 'undefined' && activeCategory === 'fancy-chains') ? 'active-cat' : '' %>">Fancy Chains</a></li>
-          <li><a href="/collections/necklaces" class="<%= (typeof activeCategory !== 'undefined' && activeCategory === 'necklaces') ? 'active-cat' : '' %>">Necklaces</a></li>
-          <li><a href="/collections/rings" class="<%= (typeof activeCategory !== 'undefined' && activeCategory === 'rings') ? 'active-cat' : '' %>">Rings</a></li>
-          <li><a href="/collections/studs" class="<%= (typeof activeCategory !== 'undefined' && activeCategory === 'studs') ? 'active-cat' : '' %>">Studs</a></li>
+          <% if (typeof categoryList !== 'undefined' && Array.isArray(categoryList) && categoryList.length > 0) { %>
+            <% categoryList.forEach(cat => { %>
+              <li><a href="/collections/<%= cat.key %>" class="<%= (typeof activeCategory !== 'undefined' && activeCategory === cat.key) ? 'active-cat' : '' %>"><%= cat.heading.replace(/^(Handcrafted|Artisan Royal|Royal Heritage|Bespoke|Diamond & Gold Daily|Pure Gold & Devotional|Contemporary)\s+/i, '') %></a></li>
+            <% }); %>
+          <% } else { %>
+            <li><a href="/collections/bangles" class="<%= (typeof activeCategory !== 'undefined' && activeCategory === 'bangles') ? 'active-cat' : '' %>">Bangles</a></li>
+            <li><a href="/collections/bracelets" class="<%= (typeof activeCategory !== 'undefined' && activeCategory === 'bracelets') ? 'active-cat' : '' %>">Bracelets</a></li>
+            <li><a href="/collections/chains" class="<%= (typeof activeCategory !== 'undefined' && activeCategory === 'chains') ? 'active-cat' : '' %>">Chains</a></li>
+            <li><a href="/collections/earrings" class="<%= (typeof activeCategory !== 'undefined' && activeCategory === 'earrings') ? 'active-cat' : '' %>">Earrings</a></li>
+            <li><a href="/collections/fancy-chains" class="<%= (typeof activeCategory !== 'undefined' && activeCategory === 'fancy-chains') ? 'active-cat' : '' %>">Fancy Chains</a></li>
+            <li><a href="/collections/rings" class="<%= (typeof activeCategory !== 'undefined' && activeCategory === 'rings') ? 'active-cat' : '' %>">Rings</a></li>
+            <li><a href="/collections/studs" class="<%= (typeof activeCategory !== 'undefined' && activeCategory === 'studs') ? 'active-cat' : '' %>">Studs</a></li>
+          <% } %>
         </ul>
       </div>
       <a class="nav-link <%= (typeof activePage !== 'undefined' && activePage === 'gold-rates') ? 'active' : '' %>" href="/gold-rates">Gold Rates</a>

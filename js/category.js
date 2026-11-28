@@ -124,22 +124,35 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   }
 
-  // Initialize load more state if button exists
-  if (loadMoreBtn) {
-    applyFilterAndPaging('all', true);
+  // Initialize load more state & URL filter if present
+  const urlFilter = new URLSearchParams(window.location.search).get('filter');
+  const initialFilter = urlFilter || 'all';
+  if (urlFilter) {
+    const matchedNav = document.querySelector(`.subnav-item[data-filter="${urlFilter}"]`);
+    if (matchedNav) {
+      subnavItems.forEach(i => i.classList.remove('active'));
+      matchedNav.classList.add('active');
+    }
+  }
 
-    loadMoreBtn.addEventListener('click', () => {
-      visibleLimit += PAGE_SIZE;
-      const currentActive = document.querySelector('.subnav-item.active[data-filter]');
-      const activeFilter = currentActive ? currentActive.dataset.filter : 'all';
-      applyFilterAndPaging(activeFilter, false);
-    });
+  if (loadMoreBtn || urlFilter) {
+    applyFilterAndPaging(initialFilter, true);
+
+    if (loadMoreBtn) {
+      loadMoreBtn.addEventListener('click', () => {
+        visibleLimit += PAGE_SIZE;
+        const currentActive = document.querySelector('.subnav-item.active[data-filter]');
+        const activeFilter = currentActive ? currentActive.dataset.filter : 'all';
+        applyFilterAndPaging(activeFilter, false);
+      });
+    }
   }
 
   subnavItems.forEach(item => {
-    item.addEventListener('click', () => {
+    item.addEventListener('click', (e) => {
       const filter = item.dataset.filter;
       if (!filter) return;
+      e.preventDefault();
 
       subnavItems.forEach(i => i.classList.remove('active'));
       item.classList.add('active');

@@ -2623,6 +2623,9 @@
   <!-- ===== Site header ===== -->
   <%- include('partials/header', { activePage: 'home' }) %>
 
+  <!-- ===== Subcategory Icon Bar ===== -->
+  <%- include('partials/subnav') %>
+
   <!-- ===== Desktop Hero ===== -->
   <section class="hero desktop-hero" id="about">
     <div class="bg"><img class="abs-fill" src="/assets/hero-bg.png" alt="Jewellery background"></div>
@@ -2698,7 +2701,7 @@
     </div>
     <div class="curated-cards-grid">
       <!-- Card 1: The Noor Bridal Edit -->
-      <a class="stacked-card" href="/collections/necklaces">
+      <a class="stacked-card" href="/collections/bangles">
         <div class="card-media">
           <img src="/assets/collection-noor.png" alt="The Noor Bridal Edit" loading="lazy">
         </div>
@@ -2812,19 +2815,18 @@
       <div class="copy">
         <span class="eyebrow">The house selection</span>
         <h2 class="h2">Our Jewellery Collection</h2>
-        <p class="desc">Elegantly designed earrings, rings, bracelets, bangles, and necklaces.</p>
+        <p class="desc">Elegantly designed earrings, rings, bracelets, and bangles.</p>
       </div>
       <div class="filters" role="tablist">
         <button class="filter on" data-category="all">All</button>
         <button class="filter" data-category="earrings">Earrings</button>
-        <button class="filter" data-category="necklaces">Necklaces</button>
         <button class="filter" data-category="rings">Rings</button>
         <button class="filter" data-category="bangles">Bangles</button>
       </div>
     </div>
     <div class="rows">
       <div class="row">
-        <a class="card" href="/collections/necklaces" data-category="necklaces" style="text-decoration:none; color:inherit;">
+        <a class="card" href="/collections/all?filter=gold" data-category="all" style="text-decoration:none; color:inherit;">
           <div class="im"><img src="/assets/product-01.png" alt="Ira Emerald Necklace" loading="lazy"></div>
           <div class="info">
             <span class="detail">Gold · emerald · diamond</span>
@@ -2854,7 +2856,7 @@
         </a>
       </div>
       <div class="row">
-        <a class="card" href="/collections/necklaces" data-category="necklaces" style="text-decoration:none; color:inherit;">
+        <a class="card" href="/collections/all?filter=diamond" data-category="all" style="text-decoration:none; color:inherit;">
           <div class="im"><img src="/assets/product-05.png" alt="Noor Diamond Collar" loading="lazy"></div>
           <div class="info">
             <span class="detail">Certified diamonds</span>
