@@ -83,9 +83,60 @@
     });
   }
 
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', initHeader);
-  } else {
+  function initSubnavHighlight() {
+    const subnavItems = document.querySelectorAll('.subnav-section .subnav-item');
+    if (!subnavItems.length) return;
+
+    subnavItems.forEach((item) => {
+      item.addEventListener('click', () => {
+        subnavItems.forEach((el) => el.classList.remove('active'));
+        item.classList.add('active');
+      });
+    });
+  }
+
+  async function syncTopBarRates() {
+    const marquee = document.querySelector('.top-bar-marquee');
+    if (!marquee) return;
+    try {
+      const res = await fetch('/api/rates');
+      if (!res.ok) return;
+      const data = await res.json();
+      if (!data || !data.success) return;
+
+      if (data.featured && data.featured.gold24k_10g && data.featured.gold24k_10g.value) {
+        marquee.querySelectorAll('.rate-gold-24k').forEach((el) => {
+          el.textContent = `₹${data.featured.gold24k_10g.value}`;
+        });
+      }
+      if (data.gold22k && data.gold22k.rate10g) {
+        const formatted22k = Number(data.gold22k.rate10g).toLocaleString('en-IN');
+        marquee.querySelectorAll('.rate-gold-22k').forEach((el) => {
+          el.textContent = `₹${formatted22k}`;
+        });
+      }
+      if (data.featured && data.featured.silver_1kg && data.featured.silver_1kg.value) {
+        marquee.querySelectorAll('.rate-silver-1kg').forEach((el) => {
+          el.textContent = `₹${data.featured.silver_1kg.value}`;
+        });
+      }
+    } catch (err) {
+      // Keep server-rendered rates if offline/unavailable
+    }
+  }
+
+  function initGlobalUI() {
     initHeader();
+    initSubnavHighlight();
+    syncTopBarRates();
+    if (document.querySelector('.top-bar-marquee')) {
+      setInterval(syncTopBarRates, 60000);
+    }
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initGlobalUI);
+  } else {
+    initGlobalUI();
   }
 })();

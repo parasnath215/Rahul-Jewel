@@ -75,6 +75,7 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   // Subnav filtering and progressive load more logic
+  const allSubnavItems = document.querySelectorAll('.subnav-item');
   const subnavItems = document.querySelectorAll('.subnav-item[data-filter]');
   const cards = document.querySelectorAll('.product-card');
   const countBadge = document.getElementById('catalogCount');
@@ -130,7 +131,7 @@ document.addEventListener('DOMContentLoaded', () => {
   if (urlFilter) {
     const matchedNav = document.querySelector(`.subnav-item[data-filter="${urlFilter}"]`);
     if (matchedNav) {
-      subnavItems.forEach(i => i.classList.remove('active'));
+      allSubnavItems.forEach(i => i.classList.remove('active'));
       matchedNav.classList.add('active');
     }
   }
@@ -154,8 +155,16 @@ document.addEventListener('DOMContentLoaded', () => {
       if (!filter) return;
       e.preventDefault();
 
-      subnavItems.forEach(i => i.classList.remove('active'));
+      allSubnavItems.forEach(i => i.classList.remove('active'));
       item.classList.add('active');
+
+      const nextUrl = new URL(window.location.href);
+      if (filter === 'all') {
+        nextUrl.searchParams.delete('filter');
+      } else {
+        nextUrl.searchParams.set('filter', filter);
+      }
+      window.history.replaceState({}, '', nextUrl.toString());
 
       applyFilterAndPaging(filter, true);
     });

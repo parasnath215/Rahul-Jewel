@@ -408,14 +408,23 @@ body {
   transition: stroke 0.2s ease;
 }
 
-.subnav-item:hover,
+.subnav-item:hover {
+  background: rgba(247, 241, 231, 0.7);
+  color: #123c32;
+}
+
 .subnav-item.active {
-  color: #8c631e;
+  background: #f7f1e7;
+  color: #123c32;
+  font-weight: 600;
+  border-color: rgba(183, 138, 61, 0.55);
+  box-shadow: 0 2px 8px rgba(18, 60, 50, 0.08);
 }
 
 .subnav-item:hover svg.subnav-icon,
 .subnav-item.active svg.subnav-icon {
-  stroke: #8c631e;
+  stroke: #123c32;
+  color: #123c32;
 }
 
 /* ========================================================
@@ -986,9 +995,6 @@ body {
 }
 
 @media (max-width: 900px) {
-  .top-bar-center {
-    display: none;
-  }
   .subnav-container {
     justify-content: flex-start;
     gap: 20px;

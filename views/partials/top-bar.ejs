@@ -1,17 +1,44 @@
 <!-- Top Announcement Bar -->
+<%
+  const _gold24k = (typeof rates !== 'undefined' && rates && rates.featured && rates.featured.gold24k_10g)
+    ? rates.featured.gold24k_10g.value
+    : '1,27,140';
+  const _gold22k = (typeof rates !== 'undefined' && rates && rates.gold22k && rates.gold22k.rate10g)
+    ? Number(rates.gold22k.rate10g).toLocaleString('en-IN')
+    : '1,16,545';
+  const _silver1kg = (typeof rates !== 'undefined' && rates && rates.featured && rates.featured.silver_1kg)
+    ? rates.featured.silver_1kg.value
+    : '1,61,000';
+%>
 <div class="top-bar">
   <div class="top-bar-container">
-    <div class="top-bar-left">
-      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" stroke-width="1.8"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" stroke-width="1.8"/></svg>
-      <span>COMPLIMENTARY INSURED WORLDWIDE</span>
-    </div>
     <div class="top-bar-center">
-      Complimentary <span class="divider">|</span> Exchange Guarantee*
-    </div>
-    <div class="top-bar-right">
-      <a href="/contact">Book Concierge</a>
-      <span style="color: var(--gold-accent); opacity: 0.6;">&bull;</span>
-      <a href="/contact">Store Locator</a>
+      <a href="/metal-rates" class="top-bar-marquee" aria-label="Today's Gold and Silver Rates - Click for full metal rate sheet">
+        <div class="top-bar-marquee-track">
+          <div class="top-bar-marquee-group">
+            <span class="notice-badge">LIVE RATES</span>
+            <span class="notice-item">Today's Gold Rate (24K / 10g): <strong class="rate-gold-24k">₹<%= _gold24k %></strong></span>
+            <span class="divider">|</span>
+            <span class="notice-item">Gold (22K / 10g): <strong class="rate-gold-22k">₹<%= _gold22k %></strong></span>
+            <span class="divider">|</span>
+            <span class="notice-item">Today's Silver Rate (1 KG): <strong class="rate-silver-1kg">₹<%= _silver1kg %></strong></span>
+            <span class="divider">&bull;</span>
+            <span class="notice-item">Complimentary Exchange Guarantee*</span>
+            <span class="divider">&bull;</span>
+          </div>
+          <div class="top-bar-marquee-group" aria-hidden="true">
+            <span class="notice-badge">LIVE RATES</span>
+            <span class="notice-item">Today's Gold Rate (24K / 10g): <strong class="rate-gold-24k">₹<%= _gold24k %></strong></span>
+            <span class="divider">|</span>
+            <span class="notice-item">Gold (22K / 10g): <strong class="rate-gold-22k">₹<%= _gold22k %></strong></span>
+            <span class="divider">|</span>
+            <span class="notice-item">Today's Silver Rate (1 KG): <strong class="rate-silver-1kg">₹<%= _silver1kg %></strong></span>
+            <span class="divider">&bull;</span>
+            <span class="notice-item">Complimentary Exchange Guarantee*</span>
+            <span class="divider">&bull;</span>
+          </div>
+        </div>
+      </a>
     </div>
   </div>
 </div>

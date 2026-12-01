@@ -1533,10 +1533,6 @@ a.directions-link svg path,
    8. RESPONSIVE BREAKPOINTS (Mobile & Tablet Optimization)
    ======================================================== */
 @media (max-width: 991px) {
-  .top-bar-center {
-    display: none !important;
-  }
-
   .top-bar-container {
     padding: 0 16px !important;
     font-size: 10px !important;
