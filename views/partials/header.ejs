@@ -24,12 +24,13 @@
             <li><a href="/collections/chains" class="<%= (typeof activeCategory !== 'undefined' && activeCategory === 'chains') ? 'active-cat' : '' %>">Chains</a></li>
             <li><a href="/collections/earrings" class="<%= (typeof activeCategory !== 'undefined' && activeCategory === 'earrings') ? 'active-cat' : '' %>">Earrings</a></li>
             <li><a href="/collections/fancy-chains" class="<%= (typeof activeCategory !== 'undefined' && activeCategory === 'fancy-chains') ? 'active-cat' : '' %>">Fancy Chains</a></li>
+            <li><a href="/collections/necklaces" class="<%= (typeof activeCategory !== 'undefined' && activeCategory === 'necklaces') ? 'active-cat' : '' %>">Necklaces</a></li>
             <li><a href="/collections/rings" class="<%= (typeof activeCategory !== 'undefined' && activeCategory === 'rings') ? 'active-cat' : '' %>">Rings</a></li>
             <li><a href="/collections/studs" class="<%= (typeof activeCategory !== 'undefined' && activeCategory === 'studs') ? 'active-cat' : '' %>">Studs</a></li>
           <% } %>
         </ul>
       </div>
-      <a class="nav-link <%= (typeof activePage !== 'undefined' && activePage === 'gold-rates') ? 'active' : '' %>" href="/gold-rates">Gold Rates</a>
+      <a class="nav-link <%= (typeof activePage !== 'undefined' && (activePage === 'gold-rates' || activePage === 'metal-rates')) ? 'active' : '' %>" href="/metal-rates">Metal Rates</a>
       <a class="nav-link <%= (typeof activePage !== 'undefined' && activePage === 'contact') ? 'active' : '' %>" href="/contact">Contact</a>
     </nav>
 

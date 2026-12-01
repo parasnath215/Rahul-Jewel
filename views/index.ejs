@@ -2623,9 +2623,6 @@
   <!-- ===== Site header ===== -->
   <%- include('partials/header', { activePage: 'home' }) %>
 
-  <!-- ===== Subcategory Icon Bar ===== -->
-  <%- include('partials/subnav') %>
-
   <!-- ===== Desktop Hero ===== -->
   <section class="hero desktop-hero" id="about">
     <div class="bg"><img class="abs-fill" src="/assets/hero-bg.png" alt="Jewellery background"></div>
@@ -2657,11 +2654,11 @@
       <span class="sec-eyebrow">MARKET</span>
       <h2 class="sec-title">Metal Rates</h2>
       <p class="sec-sub">Updated as of <%= (typeof rates !== "undefined" && rates.currentDateDisplay) ? rates.currentDateDisplay : "4th November 2026" %></p>
-      <a class="sec-underline-link" href="/gold-rates">CHECK MORE <span class="arrow">&rarr;</span></a>
+      <a class="sec-underline-link" href="/metal-rates">CHECK MORE <span class="arrow">&rarr;</span></a>
     </div>
     <div class="rates-cards-grid">
       <!-- Gold 24 Carat (10G) -->
-      <a class="stacked-card" href="/gold-rates">
+      <a class="stacked-card" href="/metal-rates">
         <div class="card-media">
           <img src="/assets/rate-gold.png" alt="Gold 24 Carat (10G)" loading="lazy">
         </div>
@@ -2675,7 +2672,7 @@
       </a>
 
       <!-- Silver (1 KG) -->
-      <a class="stacked-card" href="/gold-rates">
+      <a class="stacked-card" href="/metal-rates">
         <div class="card-media">
           <img src="/assets/rate-silver.png" alt="Silver (1 KG)" loading="lazy">
         </div>

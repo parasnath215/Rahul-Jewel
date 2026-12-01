@@ -51,17 +51,22 @@ async function runTests() {
     if (res.statusCode !== 200) throw new Error('Home page failed');
 
     // 2. Test Category Pages
-    const categories = ['bracelets', 'bangles', 'rings', 'earrings', 'studs', 'chains', 'fancy-chains'];
+    const categories = ['bracelets', 'bangles', 'rings', 'earrings', 'studs', 'chains', 'necklaces', 'fancy-chains'];
     for (const cat of categories) {
       res = await request('GET', `/collections/${cat}`);
       console.log(`[TEST] GET /collections/${cat} => Status ${res.statusCode} | Contains VIEW ITEM: ${res.body.includes('VIEW ITEM')}`);
       if (res.statusCode !== 200) throw new Error(`Category ${cat} failed`);
     }
 
-    // 2a. Verify removed necklaces page returns 404
+    // 2a. Verify /collections/necklaces and /collections/fancy-chains use their respective banners
     res = await request('GET', '/collections/necklaces');
-    console.log(`[TEST] GET /collections/necklaces => Status ${res.statusCode} (expected 404)`);
-    if (res.statusCode !== 404) throw new Error('Removed /collections/necklaces should return 404');
+    if (!res.body.includes('/assets/Banners/Necklaces.png') || !res.body.includes('/assets/Mobile%20Banners/Necklaces.png')) {
+      throw new Error('/collections/necklaces did not render Necklaces desktop/mobile banners');
+    }
+    res = await request('GET', '/collections/fancy-chains');
+    if (!res.body.includes('/assets/Banners/Fancy%20Chains.png') || !res.body.includes('/assets/Mobile%20Banners/Fancy%20Chains.png')) {
+      throw new Error('/collections/fancy-chains did not render Fancy Chains desktop/mobile banners');
+    }
 
     // 2b. Test About Us page
     res = await request('GET', '/about');
@@ -94,10 +99,16 @@ async function runTests() {
     console.log(`[TEST] GET /product/:slug => Status ${res.statusCode} | Contains Hallmarked 916: ${res.body.includes('Hallmarked 916')}`);
     if (res.statusCode !== 200) throw new Error('Product slug page failed');
 
-    // 2e. Test Gold Rates page
+    // 2e. Test Metal Rates page (both /metal-rates and legacy /gold-rates)
+    res = await request('GET', '/metal-rates');
+    console.log(`[TEST] GET /metal-rates => Status ${res.statusCode} | Contains ALL METAL RATES: ${res.body.includes('ALL METAL RATES')}`);
+    if (res.statusCode !== 200 || !res.body.includes('Metal Rates') || !res.body.includes('https://www.google.com/maps/embed') || res.body.includes('contact_map.png')) {
+      throw new Error('Metal Rates page or embedded map check failed');
+    }
+
     res = await request('GET', '/gold-rates');
     console.log(`[TEST] GET /gold-rates => Status ${res.statusCode} | Contains ALL METAL RATES: ${res.body.includes('ALL METAL RATES')}`);
-    if (res.statusCode !== 200) throw new Error('Gold Rates page failed');
+    if (res.statusCode !== 200) throw new Error('Gold Rates legacy route failed');
 
     res = await request('GET', '/gold-rates.html');
     console.log(`[TEST] GET /gold-rates.html => Status ${res.statusCode} | Redirects to: ${res.headers.location}`);
@@ -112,7 +123,7 @@ async function runTests() {
     res = await request('GET', '/api/catalog');
     const catalogData = JSON.parse(res.body);
     console.log(`[TEST] GET /api/catalog => Status ${res.statusCode} | Categories count: ${catalogData.totalCategories}`);
-    if (catalogData.totalCategories !== 7) throw new Error('Catalog API failed');
+    if (catalogData.totalCategories !== 8) throw new Error('Catalog API failed');
 
     // 5. Test Live Cached Rates API
     res = await request('GET', '/api/rates');
@@ -328,8 +339,12 @@ async function runTests() {
     // ==========================================
     console.log('\n--- CATEGORY MANAGEMENT & SUBNAV / MAP TESTS ---');
 
-    // Test 15a. Subnav present & clickable links on every storefront page
-    const storefrontPages = ['/', '/about', '/contact', '/gold-rates', '/product', '/collections/bracelets', '/collections/all?filter=gold'];
+    // Test 15a. Subnav present & clickable links on every non-homepage storefront page (removed from /)
+    const homeRes = await request('GET', '/');
+    if (homeRes.body.includes('class="subnav-section"')) {
+      throw new Error('Subnav section should be removed from homepage /');
+    }
+    const storefrontPages = ['/about', '/contact', '/metal-rates', '/product', '/collections/bracelets', '/collections/all?filter=gold'];
     for (const pg of storefrontPages) {
       res = await request('GET', pg);
       if (res.statusCode !== 200) throw new Error(`Page ${pg} returned ${res.statusCode}`);
@@ -349,7 +364,7 @@ async function runTests() {
     // Test 15c. Category CRUD & product connection
     res = await request('GET', '/admin/api/categories', null, { 'Cookie': adminCookie });
     const catListRes = JSON.parse(res.body);
-    if (res.statusCode !== 200 || catListRes.count < 7) {
+    if (res.statusCode !== 200 || catListRes.count < 8) {
       throw new Error('GET /admin/api/categories failed');
     }
     console.log(`[CAT TEST 1] GET /admin/api/categories => Count: ${catListRes.count}`);

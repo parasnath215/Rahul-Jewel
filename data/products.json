@@ -214,24 +214,6 @@
     "updatedAt": "2026-11-17T15:39:56.843Z"
   },
   {
-    "id": "RJ-BR-13",
-    "categoryKey": "bracelets",
-    "categoryHeading": "Handcrafted Bracelets",
-    "title": "Pavé Diamond Infinity Knot Bracelet",
-    "purity": "18K Yellow Gold",
-    "diamonds": "0.70 ct Micro-Pavé Diamonds",
-    "weight": "16.40 gms",
-    "cert": "BIS 100% Certified & SGL Verified",
-    "image": "/assets/Bracelets/product(13).png",
-    "tags": [
-      "all",
-      "diamond",
-      "daily"
-    ],
-    "createdAt": "2026-11-17T15:39:56.843Z",
-    "updatedAt": "2026-11-17T15:39:56.843Z"
-  },
-  {
     "id": "RJ-BR-14",
     "categoryKey": "bracelets",
     "categoryHeading": "Handcrafted Bracelets",
@@ -258,14 +240,14 @@
     "diamonds": "Uncut Natural Polki & Rubies",
     "weight": "34.20 gms",
     "cert": "BIS 100% Certified",
-    "image": "/assets/Bangles/product(14).png",
+    "image": "/assets/Bangles/product(1).png",
     "tags": [
       "all",
       "gold",
       "diamond"
     ],
     "createdAt": "2026-11-17T15:39:56.843Z",
-    "updatedAt": "2026-11-17T15:39:56.843Z"
+    "updatedAt": "2026-12-01T10:28:20.688Z"
   },
   {
     "id": "RJ-BG-02",
@@ -276,13 +258,13 @@
     "diamonds": "1.50 ct Certified Diamonds",
     "weight": "28.50 gms",
     "cert": "BIS 100% Certified & SGL Verified",
-    "image": "/assets/Bangles/product(15).png",
+    "image": "/assets/Bangles/product(2).png",
     "tags": [
       "all",
       "diamond"
     ],
     "createdAt": "2026-11-17T15:39:56.843Z",
-    "updatedAt": "2026-11-17T15:39:56.843Z"
+    "updatedAt": "2026-12-01T10:28:20.688Z"
   },
   {
     "id": "RJ-BG-03",
@@ -293,14 +275,14 @@
     "diamonds": "Natural Certified Gemstones & Gold",
     "weight": "31.40 gms",
     "cert": "BIS 100% Certified",
-    "image": "/assets/Bangles/product(16).png",
+    "image": "/assets/Bangles/product(3).png",
     "tags": [
       "all",
       "gold",
       "daily"
     ],
     "createdAt": "2026-11-17T15:39:56.843Z",
-    "updatedAt": "2026-11-17T15:39:56.843Z"
+    "updatedAt": "2026-12-01T10:28:20.688Z"
   },
   {
     "id": "RJ-BG-04",
@@ -311,14 +293,14 @@
     "diamonds": "0.75 ct VVS-EF Diamonds",
     "weight": "22.80 gms",
     "cert": "BIS 100% Certified",
-    "image": "/assets/Bangles/product(17).png",
+    "image": "/assets/Bangles/product(4).png",
     "tags": [
       "all",
       "diamond",
       "gifting"
     ],
     "createdAt": "2026-11-17T15:39:56.843Z",
-    "updatedAt": "2026-11-17T15:39:56.843Z"
+    "updatedAt": "2026-12-01T10:28:20.688Z"
   },
   {
     "id": "RJ-BG-05",
@@ -329,14 +311,14 @@
     "diamonds": "Traditional Jadau Polki Work",
     "weight": "42.00 gms",
     "cert": "BIS 100% Certified",
-    "image": "/assets/Bangles/product(18).png",
+    "image": "/assets/Bangles/product(5).png",
     "tags": [
       "all",
       "gold",
       "diamond"
     ],
     "createdAt": "2026-11-17T15:39:56.843Z",
-    "updatedAt": "2026-11-17T15:39:56.843Z"
+    "updatedAt": "2026-12-01T10:28:20.688Z"
   },
   {
     "id": "RJ-BG-06",
@@ -347,14 +329,14 @@
     "diamonds": "Handmade Enamel & Floral Filigree",
     "weight": "38.60 gms",
     "cert": "BIS 100% Certified",
-    "image": "/assets/Bangles/product(19).png",
+    "image": "/assets/Bangles/product(6).png",
     "tags": [
       "all",
       "gold",
       "daily"
     ],
     "createdAt": "2026-11-17T15:39:56.843Z",
-    "updatedAt": "2026-11-17T15:39:56.843Z"
+    "updatedAt": "2026-12-01T10:28:20.688Z"
   },
   {
     "id": "RJ-BG-07",
@@ -365,13 +347,13 @@
     "diamonds": "916 Solid Gold Craft",
     "weight": "26.10 gms",
     "cert": "BIS 100% Certified",
-    "image": "/assets/Bangles/product(20).png",
+    "image": "/assets/Bangles/product(7).png",
     "tags": [
       "all",
       "gold"
     ],
     "createdAt": "2026-11-17T15:39:56.843Z",
-    "updatedAt": "2026-11-17T15:39:56.843Z"
+    "updatedAt": "2026-12-01T10:28:20.688Z"
   },
   {
     "id": "RJ-BG-08",
@@ -382,13 +364,13 @@
     "diamonds": "Oxidized Matte Textured Gold",
     "weight": "32.90 gms",
     "cert": "BIS 100% Certified",
-    "image": "/assets/Bangles/product(21).png",
+    "image": "/assets/Bangles/product(8).png",
     "tags": [
       "all",
       "gold"
     ],
     "createdAt": "2026-11-17T15:39:56.843Z",
-    "updatedAt": "2026-11-17T15:39:56.843Z"
+    "updatedAt": "2026-12-01T10:28:20.688Z"
   },
   {
     "id": "RJ-BG-09",
@@ -399,14 +381,14 @@
     "diamonds": "1.10 ct Pavé Set Diamonds",
     "weight": "19.40 gms",
     "cert": "BIS 100% Certified & IGI Verified",
-    "image": "/assets/Bangles/product(22).png",
+    "image": "/assets/Bangles/product(9).png",
     "tags": [
       "all",
       "diamond",
       "daily"
     ],
     "createdAt": "2026-11-17T15:39:56.843Z",
-    "updatedAt": "2026-11-17T15:39:56.843Z"
+    "updatedAt": "2026-12-01T10:28:20.688Z"
   },
   {
     "id": "RJ-BG-10",
@@ -417,14 +399,14 @@
     "diamonds": "Syndicate Polki & Emerald Finials",
     "weight": "46.50 gms",
     "cert": "BIS 100% Certified",
-    "image": "/assets/Bangles/product(23).png",
+    "image": "/assets/Bangles/product(10).png",
     "tags": [
       "all",
       "gold",
       "diamond"
     ],
     "createdAt": "2026-11-17T15:39:56.843Z",
-    "updatedAt": "2026-11-17T15:39:56.843Z"
+    "updatedAt": "2026-12-01T10:28:20.688Z"
   },
   {
     "id": "RJ-BG-11",
@@ -435,13 +417,13 @@
     "diamonds": "Traditional Spike-Studded Royal Gokhru",
     "weight": "36.80 gms",
     "cert": "BIS 100% Certified",
-    "image": "/assets/Bangles/product(24).png",
+    "image": "/assets/Bangles/product(11).png",
     "tags": [
       "all",
       "gold"
     ],
     "createdAt": "2026-11-17T15:39:56.843Z",
-    "updatedAt": "2026-11-17T15:39:56.843Z"
+    "updatedAt": "2026-12-01T10:28:20.688Z"
   },
   {
     "id": "RJ-BG-12",
@@ -452,14 +434,14 @@
     "diamonds": "Hand-Chiseled Mayura Motifs & Rubies",
     "weight": "39.20 gms",
     "cert": "BIS 100% Certified",
-    "image": "/assets/Bangles/product(25).png",
+    "image": "/assets/Bangles/product(12).png",
     "tags": [
       "all",
       "gold",
       "gifting"
     ],
     "createdAt": "2026-11-17T15:39:56.843Z",
-    "updatedAt": "2026-11-17T15:39:56.843Z"
+    "updatedAt": "2026-12-01T10:28:20.688Z"
   },
   {
     "id": "RJ-BG-13",
@@ -470,14 +452,14 @@
     "diamonds": "1.85 ct Continuous Solitaire Line",
     "weight": "21.50 gms",
     "cert": "IGI Certified Natural Diamonds",
-    "image": "/assets/Bangles/product(26).png",
+    "image": "/assets/Bangles/product(13).png",
     "tags": [
       "all",
       "diamond",
       "daily"
     ],
     "createdAt": "2026-11-17T15:39:56.843Z",
-    "updatedAt": "2026-11-17T15:39:56.843Z"
+    "updatedAt": "2026-12-01T10:28:20.688Z"
   },
   {
     "id": "RJ-BG-14",
@@ -488,13 +470,13 @@
     "diamonds": "Lattice Cutwork & Bead Borders",
     "weight": "35.70 gms",
     "cert": "BIS 100% Certified",
-    "image": "/assets/Bangles/product(27).png",
+    "image": "/assets/Bangles/product(14).png",
     "tags": [
       "all",
       "gold"
     ],
     "createdAt": "2026-11-17T15:39:56.843Z",
-    "updatedAt": "2026-11-17T15:39:56.843Z"
+    "updatedAt": "2026-12-01T10:28:20.688Z"
   },
   {
     "id": "RJ-BG-15",
@@ -505,14 +487,14 @@
     "diamonds": "Authentic Benarasi Pink Enamel Art",
     "weight": "33.40 gms",
     "cert": "BIS 100% Certified",
-    "image": "/assets/Bangles/product(28).png",
+    "image": "/assets/Bangles/product(15).png",
     "tags": [
       "all",
       "gold",
       "gifting"
     ],
     "createdAt": "2026-11-17T15:39:56.843Z",
-    "updatedAt": "2026-11-17T15:39:56.843Z"
+    "updatedAt": "2026-12-01T10:28:20.688Z"
   },
   {
     "id": "RJ-BG-16",
@@ -523,14 +505,14 @@
     "diamonds": "Nine Sacred Gemstones with Lakshmi Coins",
     "weight": "41.10 gms",
     "cert": "BIS 100% Certified",
-    "image": "/assets/Bangles/product(29).png",
+    "image": "/assets/Bangles/product(16).png",
     "tags": [
       "all",
       "gold",
       "diamond"
     ],
     "createdAt": "2026-11-17T15:39:56.843Z",
-    "updatedAt": "2026-11-17T15:39:56.843Z"
+    "updatedAt": "2026-12-01T10:28:20.688Z"
   },
   {
     "id": "RJ-BG-17",
@@ -541,14 +523,14 @@
     "diamonds": "Uncut Polki & Zambian Emerald Cabochons",
     "weight": "48.80 gms",
     "cert": "BIS 100% Certified & SGL Verified",
-    "image": "/assets/Bangles/product(30).png",
+    "image": "/assets/Bangles/product.png",
     "tags": [
       "all",
       "gold",
       "diamond"
     ],
     "createdAt": "2026-11-17T15:39:56.843Z",
-    "updatedAt": "2026-11-17T15:39:56.843Z"
+    "updatedAt": "2026-12-01T10:28:20.688Z"
   },
   {
     "id": "RJ-RG-01",
@@ -809,13 +791,13 @@
     "diamonds": "Uncut Natural Polki & Pearl Drops",
     "weight": "24.50 gms",
     "cert": "BIS 100% Certified",
-    "image": "/assets/Earrings/product(1).png",
+    "image": "/assets/Earrings/product (1).png",
     "tags": [
       "gold",
       "diamond"
     ],
     "createdAt": "2026-11-17T15:39:56.843Z",
-    "updatedAt": "2026-11-17T15:39:56.843Z"
+    "updatedAt": "2026-12-01T10:28:20.688Z"
   },
   {
     "id": "RJ-ER-02",
@@ -826,12 +808,12 @@
     "diamonds": "Enamel Feather Detailing & Rubies",
     "weight": "28.20 gms",
     "cert": "BIS 100% Certified",
-    "image": "/assets/Earrings/product(2).png",
+    "image": "/assets/Earrings/product (2).png",
     "tags": [
       "gold"
     ],
     "createdAt": "2026-11-17T15:39:56.843Z",
-    "updatedAt": "2026-11-17T15:39:56.843Z"
+    "updatedAt": "2026-12-01T10:28:20.688Z"
   },
   {
     "id": "RJ-ER-03",
@@ -842,13 +824,13 @@
     "diamonds": "1.45 ct Linear Diamond Drops",
     "weight": "11.80 gms",
     "cert": "SGL Certified Natural Diamonds",
-    "image": "/assets/Earrings/product(3).png",
+    "image": "/assets/Earrings/product (3).png",
     "tags": [
       "diamond",
       "daily"
     ],
     "createdAt": "2026-11-17T15:39:56.843Z",
-    "updatedAt": "2026-11-17T15:39:56.843Z"
+    "updatedAt": "2026-12-01T10:28:20.688Z"
   },
   {
     "id": "RJ-ER-04",
@@ -859,13 +841,13 @@
     "diamonds": "0.70 ct Micro-Pavé Highlights",
     "weight": "9.60 gms",
     "cert": "BIS 100% Certified",
-    "image": "/assets/Earrings/product(4).png",
+    "image": "/assets/Earrings/product (4).png",
     "tags": [
       "diamond",
       "daily"
     ],
     "createdAt": "2026-11-17T15:39:56.843Z",
-    "updatedAt": "2026-11-17T15:39:56.843Z"
+    "updatedAt": "2026-12-01T10:28:20.688Z"
   },
   {
     "id": "RJ-ER-05",
@@ -876,13 +858,13 @@
     "diamonds": "Natural Burmese Rubies & Seed Pearls",
     "weight": "21.40 gms",
     "cert": "BIS 100% Certified",
-    "image": "/assets/Earrings/product(5).png",
+    "image": "/assets/Earrings/product (5).png",
     "tags": [
       "gold",
       "gifting"
     ],
     "createdAt": "2026-11-17T15:39:56.843Z",
-    "updatedAt": "2026-11-17T15:39:56.843Z"
+    "updatedAt": "2026-12-01T10:28:20.688Z"
   },
   {
     "id": "RJ-ER-06",
@@ -893,13 +875,13 @@
     "diamonds": "0.55 ct Daily Comfort Hoops",
     "weight": "6.40 gms",
     "cert": "BIS 100% Certified",
-    "image": "/assets/Earrings/product(6).png",
+    "image": "/assets/Earrings/product (6).png",
     "tags": [
       "diamond",
       "daily"
     ],
     "createdAt": "2026-11-17T15:39:56.843Z",
-    "updatedAt": "2026-11-17T15:39:56.843Z"
+    "updatedAt": "2026-12-01T10:28:20.688Z"
   },
   {
     "id": "RJ-ER-07",
@@ -910,12 +892,12 @@
     "diamonds": "Goddess Lakshmi Carved Motifs",
     "weight": "22.80 gms",
     "cert": "BIS 100% Certified",
-    "image": "/assets/Earrings/product(7).png",
+    "image": "/assets/Earrings/product (7).png",
     "tags": [
       "gold"
     ],
     "createdAt": "2026-11-17T15:39:56.843Z",
-    "updatedAt": "2026-11-17T15:39:56.843Z"
+    "updatedAt": "2026-12-01T10:28:20.688Z"
   },
   {
     "id": "RJ-ER-08",
@@ -926,13 +908,13 @@
     "diamonds": "2.20 ct Flexible Cascading Diamonds",
     "weight": "16.50 gms",
     "cert": "IGI Certified Natural Diamonds",
-    "image": "/assets/Earrings/product(8).png",
+    "image": "/assets/Earrings/product (8).png",
     "tags": [
       "diamond",
       "gifting"
     ],
     "createdAt": "2026-11-17T15:39:56.843Z",
-    "updatedAt": "2026-11-17T15:39:56.843Z"
+    "updatedAt": "2026-12-01T10:28:20.688Z"
   },
   {
     "id": "RJ-ER-09",
@@ -943,13 +925,13 @@
     "diamonds": "Delicate Wire Art & Diamond Beads",
     "weight": "14.60 gms",
     "cert": "BIS 100% Certified",
-    "image": "/assets/Earrings/product(9).png",
+    "image": "/assets/Earrings/product (9).png",
     "tags": [
       "gold",
       "daily"
     ],
     "createdAt": "2026-11-17T15:39:56.843Z",
-    "updatedAt": "2026-11-17T15:39:56.843Z"
+    "updatedAt": "2026-12-01T10:28:20.688Z"
   },
   {
     "id": "RJ-ER-10",
@@ -960,13 +942,13 @@
     "diamonds": "Uncut Polki Diamonds & Emerald Droplets",
     "weight": "17.50 gms",
     "cert": "BIS 100% Certified & SGL Verified",
-    "image": "/assets/Earrings/product(10).png",
+    "image": "/assets/Earrings/product (10).png",
     "tags": [
       "gold",
       "diamond"
     ],
     "createdAt": "2026-11-17T15:39:56.843Z",
-    "updatedAt": "2026-11-17T15:39:56.843Z"
+    "updatedAt": "2026-12-01T10:28:20.688Z"
   },
   {
     "id": "RJ-ER-11",
@@ -977,13 +959,13 @@
     "diamonds": "Handcrafted Jaipur Enamel & Pearls",
     "weight": "19.80 gms",
     "cert": "BIS 100% Certified",
-    "image": "/assets/Earrings/product(11).png",
+    "image": "/assets/Earrings/product (11).png",
     "tags": [
       "gold",
       "gifting"
     ],
     "createdAt": "2026-11-17T15:39:56.843Z",
-    "updatedAt": "2026-11-17T15:39:56.843Z"
+    "updatedAt": "2026-12-01T10:28:20.688Z"
   },
   {
     "id": "RJ-ER-12",
@@ -994,13 +976,13 @@
     "diamonds": "1.30 ct Certified Natural Solitaires",
     "weight": "10.40 gms",
     "cert": "IGI Certified Natural Diamonds",
-    "image": "/assets/Earrings/product(12).png",
+    "image": "/assets/Earrings/product (12).png",
     "tags": [
       "diamond",
       "daily"
     ],
     "createdAt": "2026-11-17T15:39:56.843Z",
-    "updatedAt": "2026-11-17T15:39:56.843Z"
+    "updatedAt": "2026-12-01T10:28:20.688Z"
   },
   {
     "id": "RJ-ER-13",
@@ -1011,13 +993,13 @@
     "diamonds": "1.80 ct Brilliant Cut Floral Diamonds",
     "weight": "15.90 gms",
     "cert": "SGL Certified Natural Diamonds",
-    "image": "/assets/Earrings/product(13).png",
+    "image": "/assets/Earrings/product (13).png",
     "tags": [
       "diamond",
       "gifting"
     ],
     "createdAt": "2026-11-17T15:39:56.843Z",
-    "updatedAt": "2026-11-17T15:39:56.843Z"
+    "updatedAt": "2026-12-01T10:28:20.688Z"
   },
   {
     "id": "RJ-ER-14",
@@ -1028,12 +1010,12 @@
     "diamonds": "Graded South Sea Pearls & Kundan",
     "weight": "20.30 gms",
     "cert": "BIS 100% Certified",
-    "image": "/assets/Earrings/product(14).png",
+    "image": "/assets/Earrings/product (14).png",
     "tags": [
       "gold"
     ],
     "createdAt": "2026-11-17T15:39:56.843Z",
-    "updatedAt": "2026-11-17T15:39:56.843Z"
+    "updatedAt": "2026-12-01T10:28:20.688Z"
   },
   {
     "id": "RJ-ER-15",
@@ -1044,13 +1026,13 @@
     "diamonds": "1.15 ct Tapered Baguette Diamonds",
     "weight": "8.70 gms",
     "cert": "IGI Certified Natural Diamonds",
-    "image": "/assets/Earrings/product(15).png",
+    "image": "/assets/Earrings/product (15).png",
     "tags": [
       "diamond",
       "daily"
     ],
     "createdAt": "2026-11-17T15:39:56.843Z",
-    "updatedAt": "2026-11-17T15:39:56.843Z"
+    "updatedAt": "2026-12-01T10:28:20.688Z"
   },
   {
     "id": "RJ-ER-16",
@@ -1067,7 +1049,7 @@
       "diamond"
     ],
     "createdAt": "2026-11-17T15:39:56.843Z",
-    "updatedAt": "2026-11-17T15:39:56.843Z"
+    "updatedAt": "2026-12-01T10:28:20.688Z"
   },
   {
     "id": "RJ-ST-01",
@@ -1330,7 +1312,7 @@
     "diamonds": "Panchmukhi Rudraksha with Gold Capping",
     "weight": "24.80 gms",
     "cert": "BIS 100% Certified",
-    "image": "/assets/Chains/product(1).png",
+    "image": "/assets/Chains/product (1).png",
     "tags": [
       "gold",
       "daily"
@@ -1347,7 +1329,7 @@
     "diamonds": "Diamond-Cut Spiraled Solid Links",
     "weight": "32.00 gms",
     "cert": "BIS 100% Certified",
-    "image": "/assets/Chains/product(2).png",
+    "image": "/assets/Chains/product (2).png",
     "tags": [
       "gold",
       "diamond"
@@ -1364,7 +1346,7 @@
     "diamonds": "Interlocking Hand-Crafted Byzantine Links",
     "weight": "45.00 gms",
     "cert": "BIS 100% Certified",
-    "image": "/assets/Chains/product(3).png",
+    "image": "/assets/Chains/product (3).png",
     "tags": [
       "gold",
       "gifting"
@@ -1381,7 +1363,7 @@
     "diamonds": "Intricate Lucknowi Jaali Craft",
     "weight": "36.20 gms",
     "cert": "BIS 100% Certified",
-    "image": "/assets/Chains/product(4).png",
+    "image": "/assets/Chains/product (4).png",
     "tags": [
       "gold",
       "gifting"
@@ -1398,7 +1380,7 @@
     "diamonds": "High-Polish Triple Link Pattern",
     "weight": "18.50 gms",
     "cert": "BIS 100% Certified",
-    "image": "/assets/Chains/product(5).png",
+    "image": "/assets/Chains/product (5).png",
     "tags": [
       "gold",
       "daily"
@@ -1415,7 +1397,7 @@
     "diamonds": "Sturdy Smooth Finished Daily Box Links",
     "weight": "14.20 gms",
     "cert": "BIS 100% Certified",
-    "image": "/assets/Chains/product(6).png",
+    "image": "/assets/Chains/product (6).png",
     "tags": [
       "gold",
       "daily"
@@ -1432,7 +1414,7 @@
     "diamonds": "Twisted Wave Light-Catching Links",
     "weight": "11.40 gms",
     "cert": "BIS 100% Certified",
-    "image": "/assets/Chains/product(7).png",
+    "image": "/assets/Chains/product (7).png",
     "tags": [
       "gold",
       "daily"
@@ -1449,7 +1431,7 @@
     "diamonds": "Solid Heavyweight Beveled Edge Links",
     "weight": "55.00 gms",
     "cert": "BIS 100% Certified",
-    "image": "/assets/Chains/product(8).png",
+    "image": "/assets/Chains/product (8).png",
     "tags": [
       "gold"
     ],
@@ -1465,7 +1447,7 @@
     "diamonds": "Embossed Sacred Om with Micro Link",
     "weight": "21.00 gms",
     "cert": "BIS 100% Certified",
-    "image": "/assets/Chains/product(9).png",
+    "image": "/assets/Chains/product (9).png",
     "tags": [
       "gold",
       "daily"
@@ -1482,7 +1464,7 @@
     "diamonds": "Uncut Syndicate Polki Accents",
     "weight": "38.60 gms",
     "cert": "GIA / IGI Verified",
-    "image": "/assets/Chains/product(10).png",
+    "image": "/assets/Chains/product (10).png",
     "tags": [
       "diamond",
       "gifting"
@@ -1499,7 +1481,7 @@
     "diamonds": "Triple Interlocked Solid Links",
     "weight": "64.00 gms",
     "cert": "BIS 100% Certified",
-    "image": "/assets/Chains/product(11).png",
+    "image": "/assets/Chains/product (11).png",
     "tags": [
       "gold"
     ],
@@ -1515,7 +1497,7 @@
     "diamonds": "Four-Strand Woven Spiga Finish",
     "weight": "8.90 gms",
     "cert": "BIS 100% Certified",
-    "image": "/assets/Chains/product(12).png",
+    "image": "/assets/Chains/product (12).png",
     "tags": [
       "gold",
       "daily"
@@ -1532,7 +1514,7 @@
     "diamonds": "Hand-Fluted Gold Spheres & Solid Links",
     "weight": "28.60 gms",
     "cert": "BIS 100% Certified",
-    "image": "/assets/Chains/product(13).png",
+    "image": "/assets/Chains/product (13).png",
     "tags": [
       "gold",
       "gifting"
@@ -1549,7 +1531,7 @@
     "diamonds": "Hand-Engraved Nakashi Peacock Beads",
     "weight": "34.10 gms",
     "cert": "BIS 100% Certified",
-    "image": "/assets/Chains/product(14).png",
+    "image": "/assets/Chains/product (14).png",
     "tags": [
       "gold"
     ],
@@ -1565,7 +1547,7 @@
     "diamonds": "Zambian Emerald Drops & Gold Beads",
     "weight": "22.40 gms",
     "cert": "Certified Gemological",
-    "image": "/assets/Chains/product(15).png",
+    "image": "/assets/Chains/product (15).png",
     "tags": [
       "daily",
       "gifting"
@@ -1582,7 +1564,7 @@
     "diamonds": "Lotus Petal Repousse Motifs",
     "weight": "29.80 gms",
     "cert": "BIS 100% Certified",
-    "image": "/assets/Chains/product(16).png",
+    "image": "/assets/Chains/product (16).png",
     "tags": [
       "gold",
       "daily"
@@ -1599,7 +1581,7 @@
     "diamonds": "Dual Gold High-Polish Figaro",
     "weight": "31.50 gms",
     "cert": "BIS 100% Certified",
-    "image": "/assets/Chains/product(17).png",
+    "image": "/assets/Chains/product (17).png",
     "tags": [
       "gold",
       "diamond"
@@ -1616,7 +1598,7 @@
     "diamonds": "High-Volume Lightweight Rope Art",
     "weight": "19.80 gms",
     "cert": "BIS 100% Certified",
-    "image": "/assets/Chains/product(18).png",
+    "image": "/assets/Chains/product (18).png",
     "tags": [
       "gold",
       "gifting"
@@ -1633,7 +1615,7 @@
     "diamonds": "Hollow Fluted Melon Beads",
     "weight": "27.60 gms",
     "cert": "BIS 100% Certified",
-    "image": "/assets/Chains/product(19).png",
+    "image": "/assets/Chains/product (19).png",
     "tags": [
       "gold",
       "daily"
@@ -1650,7 +1632,7 @@
     "diamonds": "Micro Sculpted Shiva Symbols",
     "weight": "23.40 gms",
     "cert": "BIS 100% Certified",
-    "image": "/assets/Chains/product(20).png",
+    "image": "/assets/Chains/product (20).png",
     "tags": [
       "gold",
       "daily"
@@ -1667,43 +1649,9 @@
     "diamonds": "High-Polish Rounded Oval Belcher",
     "weight": "15.20 gms",
     "cert": "BIS 100% Certified",
-    "image": "/assets/Chains/product(21).png",
+    "image": "/assets/Chains/product (21).png",
     "tags": [
       "daily",
-      "gifting"
-    ],
-    "createdAt": "2026-11-17T15:39:56.843Z",
-    "updatedAt": "2026-11-17T15:39:56.843Z"
-  },
-  {
-    "id": "RJ-CH-22",
-    "categoryKey": "chains",
-    "categoryHeading": "Classic & Heavy Gold Chains",
-    "title": "Diamond Faceted Marina Anchor Chain",
-    "purity": "22K BIS Hallmarked 916 Gold",
-    "diamonds": "Beveled Mariner Marine Links",
-    "weight": "33.70 gms",
-    "cert": "BIS 100% Certified",
-    "image": "/assets/Chains/product(22).png",
-    "tags": [
-      "diamond",
-      "gold"
-    ],
-    "createdAt": "2026-11-17T15:39:56.843Z",
-    "updatedAt": "2026-11-17T15:39:56.843Z"
-  },
-  {
-    "id": "RJ-CH-23",
-    "categoryKey": "chains",
-    "categoryHeading": "Classic & Heavy Gold Chains",
-    "title": "Royal Awadh Broad Mesh Gold Chain",
-    "purity": "22K BIS Hallmarked 916 Gold",
-    "diamonds": "Woven Mesh Statement Collar Link",
-    "weight": "48.90 gms",
-    "cert": "BIS 100% Certified",
-    "image": "/assets/Chains/product(23).png",
-    "tags": [
-      "gold",
       "gifting"
     ],
     "createdAt": "2026-11-17T15:39:56.843Z",
@@ -1727,9 +1675,311 @@
     "updatedAt": "2026-11-17T15:39:56.843Z"
   },
   {
+    "id": "RJ-NC-01",
+    "categoryKey": "necklaces",
+    "categoryHeading": "Necklaces",
+    "title": "Italian Dual-Tone Rose & Yellow Gold Chain",
+    "purity": "18K Dual-Tone Gold",
+    "diamonds": "Precision Italian Machine Crafted Links",
+    "weight": "15.40 gms",
+    "cert": "BIS 100% Certified & Hallmark",
+    "image": "/assets/Necklaces/product(1).png",
+    "tags": [
+      "all",
+      "gold",
+      "daily"
+    ],
+    "createdAt": "2026-11-17T15:39:56.843Z",
+    "updatedAt": "2026-12-01T10:28:20.688Z"
+  },
+  {
+    "id": "RJ-NC-02",
+    "categoryKey": "necklaces",
+    "categoryHeading": "Necklaces",
+    "title": "Laser Cut Sparkle Faceted Fancy Chain",
+    "purity": "22K BIS Hallmarked Gold",
+    "diamonds": "Prism Micro-Facets for Diamond-Like Fire",
+    "weight": "22.10 gms",
+    "cert": "BIS 100% Certified",
+    "image": "/assets/Necklaces/product(2).png",
+    "tags": [
+      "all",
+      "gold"
+    ],
+    "createdAt": "2026-11-17T15:39:56.843Z",
+    "updatedAt": "2026-12-01T10:28:20.688Z"
+  },
+  {
+    "id": "RJ-NC-03",
+    "categoryKey": "necklaces",
+    "categoryHeading": "Necklaces",
+    "title": "Geometric Hex Link Modern Designer Chain",
+    "purity": "18K Yellow Gold",
+    "diamonds": "Interlocking Polished Hexagonal Elements",
+    "weight": "19.60 gms",
+    "cert": "BIS 100% Certified",
+    "image": "/assets/Necklaces/product(3).png",
+    "tags": [
+      "all",
+      "gold",
+      "daily"
+    ],
+    "createdAt": "2026-11-17T15:39:56.843Z",
+    "updatedAt": "2026-12-01T10:28:20.688Z"
+  },
+  {
+    "id": "RJ-NC-04",
+    "categoryKey": "necklaces",
+    "categoryHeading": "Necklaces",
+    "title": "Gilded Paperclip Layering Fancy Chain",
+    "purity": "18K Rose Gold",
+    "diamonds": "Elongated Sleek Contemporary Links",
+    "weight": "11.80 gms",
+    "cert": "BIS 100% Certified",
+    "image": "/assets/Necklaces/product(4).png",
+    "tags": [
+      "all",
+      "gold",
+      "daily",
+      "gifting"
+    ],
+    "createdAt": "2026-11-17T15:39:56.843Z",
+    "updatedAt": "2026-12-01T10:28:20.688Z"
+  },
+  {
+    "id": "RJ-NC-05",
+    "categoryKey": "necklaces",
+    "categoryHeading": "Necklaces",
+    "title": "Filigree Hollow Fluted Ball Chain",
+    "purity": "22K BIS Hallmarked Gold",
+    "diamonds": "Intricate Jaali Spheres & Sleek Strands",
+    "weight": "26.40 gms",
+    "cert": "BIS 100% Certified",
+    "image": "/assets/Necklaces/product(5).png",
+    "tags": [
+      "all",
+      "gold"
+    ],
+    "createdAt": "2026-11-17T15:39:56.843Z",
+    "updatedAt": "2026-12-01T10:28:20.688Z"
+  },
+  {
+    "id": "RJ-NC-06",
+    "categoryKey": "necklaces",
+    "categoryHeading": "Necklaces",
+    "title": "Contemporary Bar & Cable Luxury Chain",
+    "purity": "18K Dual-Tone Gold",
+    "diamonds": "Alternate Mirror Bars and Rounded Cables",
+    "weight": "17.30 gms",
+    "cert": "BIS 100% Certified",
+    "image": "/assets/Necklaces/product(6).png",
+    "tags": [
+      "all",
+      "gold",
+      "daily"
+    ],
+    "createdAt": "2026-11-17T15:39:56.843Z",
+    "updatedAt": "2026-12-01T10:28:20.688Z"
+  },
+  {
+    "id": "RJ-NC-07",
+    "categoryKey": "necklaces",
+    "categoryHeading": "Necklaces",
+    "title": "Diamond Accent Dual Strand Fancy Chain",
+    "purity": "18K Rose Gold",
+    "diamonds": "0.25 ct Diamond Accent Charm",
+    "weight": "14.80 gms",
+    "cert": "SGL Certified Diamond Accent",
+    "image": "/assets/Necklaces/product(7).png",
+    "tags": [
+      "all",
+      "diamond",
+      "gifting"
+    ],
+    "createdAt": "2026-11-17T15:39:56.843Z",
+    "updatedAt": "2026-12-01T10:28:20.688Z"
+  },
+  {
+    "id": "RJ-NC-08",
+    "categoryKey": "necklaces",
+    "categoryHeading": "Necklaces",
+    "title": "Chevron Textured High-Polish Chain",
+    "purity": "22K BIS Hallmarked Gold",
+    "diamonds": "Directional Textured Arrowhead Links",
+    "weight": "24.10 gms",
+    "cert": "BIS 100% Certified",
+    "image": "/assets/Necklaces/product(8).png",
+    "tags": [
+      "all",
+      "gold"
+    ],
+    "createdAt": "2026-11-17T15:39:56.843Z",
+    "updatedAt": "2026-12-01T10:28:20.688Z"
+  },
+  {
+    "id": "RJ-NC-09",
+    "categoryKey": "necklaces",
+    "categoryHeading": "Necklaces",
+    "title": "Artisan Twisted Ribbon Fancy Chain",
+    "purity": "18K Rose & White Gold",
+    "diamonds": "Continuous Spiral Dual Finish",
+    "weight": "16.90 gms",
+    "cert": "BIS 100% Certified",
+    "image": "/assets/Necklaces/product(9).png",
+    "tags": [
+      "all",
+      "gold",
+      "daily"
+    ],
+    "createdAt": "2026-11-17T15:39:56.843Z",
+    "updatedAt": "2026-12-01T10:28:20.688Z"
+  },
+  {
+    "id": "RJ-NC-10",
+    "categoryKey": "necklaces",
+    "categoryHeading": "Necklaces",
+    "title": "Venetian Box & Bead Designer Chain",
+    "purity": "18K Yellow Gold",
+    "diamonds": "Interspaced Mirror Spheres on Box Link",
+    "weight": "18.50 gms",
+    "cert": "BIS 100% Certified",
+    "image": "/assets/Necklaces/product(10).png",
+    "tags": [
+      "all",
+      "gold",
+      "daily"
+    ],
+    "createdAt": "2026-11-17T15:39:56.843Z",
+    "updatedAt": "2026-12-01T10:28:20.688Z"
+  },
+  {
+    "id": "RJ-NC-11",
+    "categoryKey": "necklaces",
+    "categoryHeading": "Necklaces",
+    "title": "Textured Oval Link Fancy Chain",
+    "purity": "22K BIS Hallmarked Gold",
+    "diamonds": "Diamond Cut Etched Outer Rim",
+    "weight": "23.80 gms",
+    "cert": "BIS 100% Certified",
+    "image": "/assets/Necklaces/product(11).png",
+    "tags": [
+      "all",
+      "gold"
+    ],
+    "createdAt": "2026-11-17T15:39:56.843Z",
+    "updatedAt": "2026-12-01T10:28:20.688Z"
+  },
+  {
+    "id": "RJ-NC-12",
+    "categoryKey": "necklaces",
+    "categoryHeading": "Necklaces",
+    "title": "Diamond Faceted Mirror Mesh Chain",
+    "purity": "18K Dual-Tone Gold",
+    "diamonds": "Flexible Italian Woven Metal Fabric",
+    "weight": "21.20 gms",
+    "cert": "BIS 100% Certified",
+    "image": "/assets/Necklaces/product(12).png",
+    "tags": [
+      "all",
+      "gold",
+      "gifting"
+    ],
+    "createdAt": "2026-11-17T15:39:56.843Z",
+    "updatedAt": "2026-12-01T10:28:20.688Z"
+  },
+  {
+    "id": "RJ-NC-13",
+    "categoryKey": "necklaces",
+    "categoryHeading": "Necklaces",
+    "title": "Byzantine Interlocked Italian Chain",
+    "purity": "22K BIS Hallmarked Gold",
+    "diamonds": "Four-in-One Intricate Hand Interlocking",
+    "weight": "27.60 gms",
+    "cert": "BIS 100% Certified",
+    "image": "/assets/Necklaces/product(13).png",
+    "tags": [
+      "all",
+      "gold"
+    ],
+    "createdAt": "2026-11-17T15:39:56.843Z",
+    "updatedAt": "2026-12-01T10:28:20.688Z"
+  },
+  {
+    "id": "RJ-NC-14",
+    "categoryKey": "necklaces",
+    "categoryHeading": "Necklaces",
+    "title": "Tri-Color Braided Wheat Luxury Chain",
+    "purity": "18K Tri-Tone Gold",
+    "diamonds": "Yellow, Rose & White Gold Plaited Weave",
+    "weight": "16.50 gms",
+    "cert": "BIS 100% Certified",
+    "image": "/assets/Necklaces/product(14).png",
+    "tags": [
+      "all",
+      "gold",
+      "daily"
+    ],
+    "createdAt": "2026-11-17T15:39:56.843Z",
+    "updatedAt": "2026-12-01T10:28:20.688Z"
+  },
+  {
+    "id": "RJ-NC-15",
+    "categoryKey": "necklaces",
+    "categoryHeading": "Necklaces",
+    "title": "Sleek Geometric Oval Paperclip Chain",
+    "purity": "18K Yellow Gold",
+    "diamonds": "Lightweight Daily Statement Profile",
+    "weight": "13.20 gms",
+    "cert": "BIS 100% Certified",
+    "image": "/assets/Necklaces/product(15).png",
+    "tags": [
+      "all",
+      "gold",
+      "daily",
+      "gifting"
+    ],
+    "createdAt": "2026-11-17T15:39:56.843Z",
+    "updatedAt": "2026-12-01T10:28:20.688Z"
+  },
+  {
+    "id": "RJ-NC-16",
+    "categoryKey": "necklaces",
+    "categoryHeading": "Necklaces",
+    "title": "Micro-Prism Sparkle Statement Chain",
+    "purity": "22K BIS Hallmarked Gold",
+    "diamonds": "Precision Micro-Facet Radiant Texture",
+    "weight": "25.40 gms",
+    "cert": "BIS 100% Certified",
+    "image": "/assets/Necklaces/product(16).png",
+    "tags": [
+      "all",
+      "gold"
+    ],
+    "createdAt": "2026-11-17T15:39:56.843Z",
+    "updatedAt": "2026-12-01T10:28:20.688Z"
+  },
+  {
+    "id": "RJ-NC-17",
+    "categoryKey": "necklaces",
+    "categoryHeading": "Necklaces",
+    "title": "The Royal Noor Diamond-Cut Italian Fancy Chain",
+    "purity": "18K Rose & White Gold",
+    "diamonds": "Pavé Diamond Station Charms",
+    "weight": "20.80 gms",
+    "cert": "BIS 100% Certified & SGL Verified",
+    "image": "/assets/Necklaces/product.png",
+    "tags": [
+      "all",
+      "gold",
+      "diamond"
+    ],
+    "createdAt": "2026-11-17T15:39:56.843Z",
+    "updatedAt": "2026-12-01T10:28:20.688Z"
+  },
+  {
     "id": "RJ-FC-01",
     "categoryKey": "fancy-chains",
-    "categoryHeading": "Designer Italian & Fancy Chains",
+    "categoryHeading": "Fancy Chains",
     "title": "Italian Dual-Tone Rose & Yellow Gold Chain",
     "purity": "18K Dual-Tone Gold",
     "diamonds": "Precision Italian Machine Crafted Links",
@@ -1742,12 +1992,12 @@
       "daily"
     ],
     "createdAt": "2026-11-17T15:39:56.843Z",
-    "updatedAt": "2026-11-17T15:39:56.843Z"
+    "updatedAt": "2026-12-01T10:28:20.688Z"
   },
   {
     "id": "RJ-FC-02",
     "categoryKey": "fancy-chains",
-    "categoryHeading": "Designer Italian & Fancy Chains",
+    "categoryHeading": "Fancy Chains",
     "title": "Laser Cut Sparkle Faceted Fancy Chain",
     "purity": "22K BIS Hallmarked Gold",
     "diamonds": "Prism Micro-Facets for Diamond-Like Fire",
@@ -1759,12 +2009,12 @@
       "gold"
     ],
     "createdAt": "2026-11-17T15:39:56.843Z",
-    "updatedAt": "2026-11-17T15:39:56.843Z"
+    "updatedAt": "2026-12-01T10:28:20.688Z"
   },
   {
     "id": "RJ-FC-03",
     "categoryKey": "fancy-chains",
-    "categoryHeading": "Designer Italian & Fancy Chains",
+    "categoryHeading": "Fancy Chains",
     "title": "Geometric Hex Link Modern Designer Chain",
     "purity": "18K Yellow Gold",
     "diamonds": "Interlocking Polished Hexagonal Elements",
@@ -1777,12 +2027,12 @@
       "daily"
     ],
     "createdAt": "2026-11-17T15:39:56.843Z",
-    "updatedAt": "2026-11-17T15:39:56.843Z"
+    "updatedAt": "2026-12-01T10:28:20.688Z"
   },
   {
     "id": "RJ-FC-04",
     "categoryKey": "fancy-chains",
-    "categoryHeading": "Designer Italian & Fancy Chains",
+    "categoryHeading": "Fancy Chains",
     "title": "Gilded Paperclip Layering Fancy Chain",
     "purity": "18K Rose Gold",
     "diamonds": "Elongated Sleek Contemporary Links",
@@ -1796,12 +2046,12 @@
       "gifting"
     ],
     "createdAt": "2026-11-17T15:39:56.843Z",
-    "updatedAt": "2026-11-17T15:39:56.843Z"
+    "updatedAt": "2026-12-01T10:28:20.688Z"
   },
   {
     "id": "RJ-FC-05",
     "categoryKey": "fancy-chains",
-    "categoryHeading": "Designer Italian & Fancy Chains",
+    "categoryHeading": "Fancy Chains",
     "title": "Filigree Hollow Fluted Ball Chain",
     "purity": "22K BIS Hallmarked Gold",
     "diamonds": "Intricate Jaali Spheres & Sleek Strands",
@@ -1813,12 +2063,12 @@
       "gold"
     ],
     "createdAt": "2026-11-17T15:39:56.843Z",
-    "updatedAt": "2026-11-17T15:39:56.843Z"
+    "updatedAt": "2026-12-01T10:28:20.688Z"
   },
   {
     "id": "RJ-FC-06",
     "categoryKey": "fancy-chains",
-    "categoryHeading": "Designer Italian & Fancy Chains",
+    "categoryHeading": "Fancy Chains",
     "title": "Contemporary Bar & Cable Luxury Chain",
     "purity": "18K Dual-Tone Gold",
     "diamonds": "Alternate Mirror Bars and Rounded Cables",
@@ -1831,12 +2081,12 @@
       "daily"
     ],
     "createdAt": "2026-11-17T15:39:56.843Z",
-    "updatedAt": "2026-11-17T15:39:56.843Z"
+    "updatedAt": "2026-12-01T10:28:20.688Z"
   },
   {
     "id": "RJ-FC-07",
     "categoryKey": "fancy-chains",
-    "categoryHeading": "Designer Italian & Fancy Chains",
+    "categoryHeading": "Fancy Chains",
     "title": "Diamond Accent Dual Strand Fancy Chain",
     "purity": "18K Rose Gold",
     "diamonds": "0.25 ct Diamond Accent Charm",
@@ -1849,12 +2099,12 @@
       "gifting"
     ],
     "createdAt": "2026-11-17T15:39:56.843Z",
-    "updatedAt": "2026-11-17T15:39:56.843Z"
+    "updatedAt": "2026-12-01T10:28:20.688Z"
   },
   {
     "id": "RJ-FC-08",
     "categoryKey": "fancy-chains",
-    "categoryHeading": "Designer Italian & Fancy Chains",
+    "categoryHeading": "Fancy Chains",
     "title": "Chevron Textured High-Polish Chain",
     "purity": "22K BIS Hallmarked Gold",
     "diamonds": "Directional Textured Arrowhead Links",
@@ -1866,12 +2116,12 @@
       "gold"
     ],
     "createdAt": "2026-11-17T15:39:56.843Z",
-    "updatedAt": "2026-11-17T15:39:56.843Z"
+    "updatedAt": "2026-12-01T10:28:20.688Z"
   },
   {
     "id": "RJ-FC-09",
     "categoryKey": "fancy-chains",
-    "categoryHeading": "Designer Italian & Fancy Chains",
+    "categoryHeading": "Fancy Chains",
     "title": "Artisan Twisted Ribbon Fancy Chain",
     "purity": "18K Rose & White Gold",
     "diamonds": "Continuous Spiral Dual Finish",
@@ -1884,12 +2134,12 @@
       "daily"
     ],
     "createdAt": "2026-11-17T15:39:56.843Z",
-    "updatedAt": "2026-11-17T15:39:56.843Z"
+    "updatedAt": "2026-12-01T10:28:20.688Z"
   },
   {
     "id": "RJ-FC-10",
     "categoryKey": "fancy-chains",
-    "categoryHeading": "Designer Italian & Fancy Chains",
+    "categoryHeading": "Fancy Chains",
     "title": "Venetian Box & Bead Designer Chain",
     "purity": "18K Yellow Gold",
     "diamonds": "Interspaced Mirror Spheres on Box Link",
@@ -1902,12 +2152,12 @@
       "daily"
     ],
     "createdAt": "2026-11-17T15:39:56.843Z",
-    "updatedAt": "2026-11-17T15:39:56.843Z"
+    "updatedAt": "2026-12-01T10:28:20.688Z"
   },
   {
     "id": "RJ-FC-11",
     "categoryKey": "fancy-chains",
-    "categoryHeading": "Designer Italian & Fancy Chains",
+    "categoryHeading": "Fancy Chains",
     "title": "Textured Oval Link Fancy Chain",
     "purity": "22K BIS Hallmarked Gold",
     "diamonds": "Diamond Cut Etched Outer Rim",
@@ -1919,12 +2169,12 @@
       "gold"
     ],
     "createdAt": "2026-11-17T15:39:56.843Z",
-    "updatedAt": "2026-11-17T15:39:56.843Z"
+    "updatedAt": "2026-12-01T10:28:20.688Z"
   },
   {
     "id": "RJ-FC-12",
     "categoryKey": "fancy-chains",
-    "categoryHeading": "Designer Italian & Fancy Chains",
+    "categoryHeading": "Fancy Chains",
     "title": "Diamond Faceted Mirror Mesh Chain",
     "purity": "18K Dual-Tone Gold",
     "diamonds": "Flexible Italian Woven Metal Fabric",
@@ -1937,12 +2187,12 @@
       "gifting"
     ],
     "createdAt": "2026-11-17T15:39:56.843Z",
-    "updatedAt": "2026-11-17T15:39:56.843Z"
+    "updatedAt": "2026-12-01T10:28:20.688Z"
   },
   {
     "id": "RJ-FC-13",
     "categoryKey": "fancy-chains",
-    "categoryHeading": "Designer Italian & Fancy Chains",
+    "categoryHeading": "Fancy Chains",
     "title": "Byzantine Interlocked Italian Chain",
     "purity": "22K BIS Hallmarked Gold",
     "diamonds": "Four-in-One Intricate Hand Interlocking",
@@ -1954,12 +2204,12 @@
       "gold"
     ],
     "createdAt": "2026-11-17T15:39:56.843Z",
-    "updatedAt": "2026-11-17T15:39:56.843Z"
+    "updatedAt": "2026-12-01T10:28:20.688Z"
   },
   {
     "id": "RJ-FC-14",
     "categoryKey": "fancy-chains",
-    "categoryHeading": "Designer Italian & Fancy Chains",
+    "categoryHeading": "Fancy Chains",
     "title": "Tri-Color Braided Wheat Luxury Chain",
     "purity": "18K Tri-Tone Gold",
     "diamonds": "Yellow, Rose & White Gold Plaited Weave",
@@ -1972,12 +2222,12 @@
       "daily"
     ],
     "createdAt": "2026-11-17T15:39:56.843Z",
-    "updatedAt": "2026-11-17T15:39:56.843Z"
+    "updatedAt": "2026-12-01T10:28:20.688Z"
   },
   {
     "id": "RJ-FC-15",
     "categoryKey": "fancy-chains",
-    "categoryHeading": "Designer Italian & Fancy Chains",
+    "categoryHeading": "Fancy Chains",
     "title": "Sleek Geometric Oval Paperclip Chain",
     "purity": "18K Yellow Gold",
     "diamonds": "Lightweight Daily Statement Profile",
@@ -1991,12 +2241,12 @@
       "gifting"
     ],
     "createdAt": "2026-11-17T15:39:56.843Z",
-    "updatedAt": "2026-11-17T15:39:56.843Z"
+    "updatedAt": "2026-12-01T10:28:20.688Z"
   },
   {
     "id": "RJ-FC-16",
     "categoryKey": "fancy-chains",
-    "categoryHeading": "Designer Italian & Fancy Chains",
+    "categoryHeading": "Fancy Chains",
     "title": "Micro-Prism Sparkle Statement Chain",
     "purity": "22K BIS Hallmarked Gold",
     "diamonds": "Precision Micro-Facet Radiant Texture",
@@ -2008,12 +2258,12 @@
       "gold"
     ],
     "createdAt": "2026-11-17T15:39:56.843Z",
-    "updatedAt": "2026-11-17T15:39:56.843Z"
+    "updatedAt": "2026-12-01T10:28:20.688Z"
   },
   {
     "id": "RJ-FC-17",
     "categoryKey": "fancy-chains",
-    "categoryHeading": "Designer Italian & Fancy Chains",
+    "categoryHeading": "Fancy Chains",
     "title": "The Royal Noor Diamond-Cut Italian Fancy Chain",
     "purity": "18K Rose & White Gold",
     "diamonds": "Pavé Diamond Station Charms",
@@ -2026,6 +2276,6 @@
       "diamond"
     ],
     "createdAt": "2026-11-17T15:39:56.843Z",
-    "updatedAt": "2026-11-17T15:39:56.843Z"
+    "updatedAt": "2026-12-01T10:28:20.688Z"
   }
 ]

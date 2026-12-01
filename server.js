@@ -125,18 +125,18 @@ app.get('/product.html', (req, res) => {
   res.redirect(301, '/product');
 });
 
-// 5. Gold & Precious Metal Rates Page (Indian Market Live Rates with 10-min Cache or Manual Override)
-app.get('/gold-rates', async (req, res) => {
+// 5. Metal Rates Page (Indian Market Live Rates with 10-min Cache or Manual Override)
+app.get(['/metal-rates', '/gold-rates'], async (req, res) => {
   const currentRates = await rateService.getRates();
   res.render('gold-rates', {
-    activePage: 'gold-rates',
+    activePage: 'metal-rates',
     categories,
     categoryList,
     rates: currentRates
   });
 });
-app.get('/gold-rates.html', (req, res) => {
-  res.redirect(301, '/gold-rates');
+app.get(['/metal-rates.html', '/gold-rates.html'], (req, res) => {
+  res.redirect(301, '/metal-rates');
 });
 
 // 6. Dynamic Category Collection Page: /collections/:category (also supports /collections/all)

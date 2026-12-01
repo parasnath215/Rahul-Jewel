@@ -66,14 +66,25 @@
     "updatedAt": "2026-11-27T06:59:26.808Z"
   },
   {
+    "key": "necklaces",
+    "title": "Necklaces Collection | Rahul Jewellers Legacy",
+    "heading": "Necklaces",
+    "prefix": "RJ-NC",
+    "banner": "/assets/Banners/Necklaces.png",
+    "mobileBanner": "/assets/Mobile%20Banners/Necklaces.png",
+    "description": "Timeless necklaces adorned with gold and diamonds, designed for unforgettable celebrations and bridal grandeur.",
+    "createdAt": "2026-11-27T06:59:26.808Z",
+    "updatedAt": "2026-11-30T09:52:00.000Z"
+  },
+  {
     "key": "fancy-chains",
     "title": "Designer Fancy Chains | Rahul Jewellers Legacy",
-    "heading": "Designer Italian & Fancy Chains",
+    "heading": "Fancy Chains",
     "prefix": "RJ-FC",
-    "banner": "/assets/Banners/Fancy Chains.png",
-    "mobileBanner": "/assets/Mobile%20Banners/Fancy Chains.png",
+    "banner": "/assets/Banners/Fancy%20Chains.png",
+    "mobileBanner": "/assets/Mobile%20Banners/Fancy%20Chains.png",
     "description": "Italian dual-tone craftsmanship, laser faceted statement links, and modern layering paperclip chains.",
-    "createdAt": "2026-11-27T06:59:26.808Z",
-    "updatedAt": "2026-11-27T06:59:26.808Z"
+    "createdAt": "2026-12-01T10:27:00.000Z",
+    "updatedAt": "2026-12-01T10:27:00.000Z"
   }
 ]
